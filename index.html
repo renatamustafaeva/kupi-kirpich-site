@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Купи кирпич прототип сайта</title>
+<meta name="claude:search" content="Кликабельный прототип сайта петербургского производителя гибкого кирпича. Темный технологичный первый экран с конструктором стены из фото реальных образцов и чертежом кирпича, каталог цветов, карточка товара, калькулятор с сезонной ценой, страницы монтажа, сотрудничества, шоу-рума, доставки и контактов. Графит, светлый камень и терракотовые акценты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F0EA,#121412);--bg2:light-dark(#E9E4DA,#181A18);--card:light-dark(#FBF9F5,#1A1C1A);
+--ink:light-dark(#151715,#EEEBE4);--mute:light-dark(#63635C,#A9A69D);--line:light-dark(rgba(21,23,21,.14),rgba(238,235,228,.13));
+--acc:light-dark(#A84A30,#E0805F);--accbg:#B0502F;--accd:#94402A;
+--d:#121412;--d2:#1B1E1B;--dl:rgba(238,235,228,.12);--on:#EEEBE4;--onm:#A3A096;
+--mono:"IBM Plex Mono",ui-monospace,monospace;--w:1320px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(42px,6vw,88px);line-height:.98}
+h2{font-size:clamp(30px,4vw,58px);line-height:1.02}
+h3{font-size:clamp(18px,1.5vw,21px);line-height:1.25;letter-spacing:-.015em;font-weight:600}
+p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 max(20px,4.5vw)}
+.band{padding-block:clamp(64px,9vw,136px)}
+.dk{background:var(--d);color:var(--on)}
+.dk .mute{color:var(--onm)}
+.mute{color:var(--mute)}
+.lead{font-size:clamp(17px,1.35vw,19px);line-height:1.6;max-width:56ch;font-weight:400}
+.small{font-size:14px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:0}
+.lbl{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.dk .lbl{color:var(--onm)}
+.lbl::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border:1px solid currentColor;border-radius:0;background:none;color:inherit;font:500 15px/1 Manrope,sans-serif;letter-spacing:.005em;text-decoration:none;cursor:pointer;transition:background .25s var(--ease),color .25s,border-color .25s}
+.btn::after{content:"→";transition:transform .25s var(--ease)}
+.btn:hover::after{transform:translateX(4px)}
+.btn.na::after{content:none}
+.btn.p{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.btn.p:hover{background:var(--accd);border-color:var(--accd)}
+.btn:not(.p):hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dk .btn:not(.p):hover{background:var(--on);color:var(--d);border-color:var(--on)}
+.btn.g{border-color:var(--line)}.dk .btn.g{border-color:var(--dl)}
+:focus-visible{outline:2px solid #E3955F;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.proto{background:#0B0C0B;color:var(--onm);font-size:13px;text-align:center;padding:7px 16px}
+.proto b{color:var(--on);font-weight:600}
+.todo{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc);font-size:12px;padding:2px 7px;font-weight:600;white-space:nowrap;vertical-align:1px}
+.dk .todo{background:rgba(224,128,95,.15);color:#E9A083}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(18,20,18,.82);color:var(--on);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--dl)}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.logo span{display:block;font-size:12px;color:var(--onm);margin-top:4px;line-height:1.1}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{padding:10px 12px;text-decoration:none;font-weight:400;font-size:15px;color:#CFCBC2;white-space:nowrap;position:relative}
+nav.main a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:#E0805F;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav.main a:hover,nav.main a[aria-current]{color:#fff}
+nav.main a:hover::after,nav.main a[aria-current]::after{transform:none}
+.hd .tel{font-weight:500;text-decoration:none;white-space:nowrap;font-size:15px}
+.hd .btn{min-height:44px;padding:0 18px;font-size:14px}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer}
+.burger svg{width:24px;height:24px}
+.mnav{display:none}
+@media(max-width:1360px){nav.main a.opt{display:none}}
+@media(max-width:1060px){nav.main,.hd .tel,.hd .btn{display:none}.burger{display:block}
+ .mnav.open{display:block;position:fixed;inset:72px 0 0;background:var(--d);z-index:30;padding:24px max(20px,4.5vw);overflow:auto}
+ .mnav a{display:block;padding:14px 0;font-size:26px;font-weight:500;letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid var(--dl)}
+ .mnav .btn{width:100%;margin-top:24px}
+ .mnav .c{margin-top:24px;display:grid;gap:6px;color:var(--onm)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--dl) 1px,transparent 1px),linear-gradient(90deg,var(--dl) 1px,transparent 1px);background-size:88px 88px;opacity:.35;mask-image:radial-gradient(120% 90% at 70% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(120% 90% at 70% 40%,#000 30%,transparent 80%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,72px);align-items:center;padding-block:clamp(44px,6vw,96px)}
+.hero h1{margin-top:28px}
+.hero h1 span{color:#8F8C84}
+.hero .lead{margin-top:28px;color:#BDB9B0}
+.hero .row{margin-top:36px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px;border-top:1px solid var(--dl)}
+.kpi div{padding:18px 16px 0 0}
+.kpi div+div{padding-left:16px;border-left:1px solid var(--dl)}
+.kpi b{display:block;font-size:clamp(22px,2.1vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.kpi span{display:block;font-size:13px;color:var(--onm);margin-top:6px;line-height:1.35}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* configurator */
+.cfg{position:relative}
+.wall{position:relative;height:clamp(300px,40vw,560px);overflow:hidden;background:var(--joint,#d9d4ca);transition:background .4s var(--ease)}
+.wall .r{position:absolute;left:0;display:flex}
+.wall i{flex:none;display:block;background-size:cover;background-repeat:no-repeat;box-shadow:inset 0 -1px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 40%,rgba(0,0,0,.22));pointer-events:none}
+.spec-card{position:absolute;right:16px;top:16px;z-index:2;width:min(300px,calc(100% - 32px));background:rgba(18,20,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);padding:16px;color:var(--on)}
+@media(max-width:600px){.spec-card{width:190px;padding:10px;right:10px;top:10px}.spec-card .nm b{font-size:14px}}
+.spec-card svg{width:100%;height:auto;display:block}
+.spec-card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.spec-card .nm b{font-weight:500;font-size:16px}
+.cbar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .t{font-size:13px;color:var(--onm);margin-bottom:8px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:40px;height:40px;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;position:relative;transition:transform .2s var(--ease)}
+.sw button:hover{transform:translateY(-2px)}
+.sw button[aria-pressed=true]{outline:1px solid var(--on);outline-offset:3px}
+.jt{display:flex;gap:6px}
+.jt button{min-height:40px;padding:0 12px;border:1px solid var(--dl);background:none;color:#CFCBC2;font:400 14px Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.jt button span{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.jt button[aria-pressed=true]{border-color:var(--on);color:#fff}
+.cnote{font-size:13px;color:var(--onm);margin-top:14px}
+.cnote a{color:var(--on)}
+.light .jt button{border-color:var(--line);color:var(--ink)}
+.light .jt button[aria-pressed=true]{border-color:var(--ink)}
+.light .ctl .t,.light .cnote{color:var(--mute)}
+
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(32px,4.5vw,64px)}
+.sh h2{margin-top:18px;max-width:18ch}
+.sh p{margin-top:18px;max-width:52ch}
+@media(max-width:700px){.sh{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* tech facts */
+.tf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--dl);border-bottom:1px solid var(--dl)}
+.tf div{padding:28px 24px 28px 0}
+.tf div+div{padding-left:24px;border-left:1px solid var(--dl)}
+.tf b{display:block;font-size:clamp(34px,3.8vw,56px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.tf b small{font-size:.42em;letter-spacing:0;margin-left:4px;font-weight:400;color:var(--onm)}
+.tf span{display:block;margin-top:12px;color:var(--onm);font-size:14px;max-width:24ch}
+.tf.lt,.tf.lt div{border-color:var(--line)}.tf.lt span,.tf.lt b small{color:var(--mute)}
+@media(max-width:860px){.tf{grid-template-columns:repeat(2,minmax(0,1fr))}.tf div:nth-child(3){padding-left:0;border-left:0}.tf div:nth-child(n+3){border-top:1px solid var(--dl)}.tf.lt div:nth-child(n+3){border-top-color:var(--line)}}
+.vid{position:relative;aspect-ratio:4/3;background:#000;overflow:hidden}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:14px;background:rgba(18,20,18,.78);backdrop-filter:blur(8px);color:var(--on);font-size:13px;padding:7px 11px}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(20px,2.4vw,36px) clamp(16px,2vw,28px)}
+#hgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){#hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.pc .im{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--bg2)}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease),transform .8s var(--ease)}
+.pc .im img+img{position:absolute;inset:0;opacity:0}
+.pc:hover .im img{transform:scale(1.04)}
+.pc:hover .im img+img{opacity:1}
+.pc .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc h3{font-weight:500;font-size:20px}
+.pc .meta{font-size:14px;color:var(--mute)}
+.pc .pr{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line)}
+.pc .pr b{font-weight:600;font-size:17px}
+.badge{position:absolute;left:12px;top:12px;background:rgba(18,20,18,.72);backdrop-filter:blur(6px);color:#EEEBE4;font-size:12px;padding:5px 9px}
+.badge.o{background:rgba(243,240,234,.85);color:#151715}
+@media(max-width:600px){.grid,#hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.pc h3{font-size:16px}.pc .pr b{font-size:15px}.pc .meta{font-size:13px}.badge{font-size:11px}}
+
+/* formats */
+.fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fm article{background:var(--bg2);padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column}
+.fm svg{width:100%;height:auto;color:var(--ink);margin-bottom:26px}
+.fm h3{font-size:22px;font-weight:500}
+.fm p{margin-top:8px;color:var(--mute);font-size:15px}
+.fm dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:auto 0 0;padding-top:22px;font-size:14px}
+.fm dt{color:var(--mute)}.fm dd{margin:0;font-family:var(--mono);font-size:13px;text-align:right}
+@media(max-width:900px){.fm{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,250px);gap:clamp(10px,1.4vw,18px)}
+.gl figure{margin:0;position:relative;overflow:hidden;background:#222}
+.gl img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.gl figure:hover img{transform:scale(1.035)}
+.gl figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,11,10,.78));color:#EEEBE4;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.gl figcaption b{font-weight:500;font-size:16px}
+.gl .a{grid-column:span 7;grid-row:span 2}.gl .b{grid-column:span 5}.gl .c{grid-column:span 5}
+.gl .d{grid-column:span 4}.gl .e{grid-column:span 4}.gl .f{grid-column:span 4}
+@media(max-width:760px){.gl{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gl figure{grid-column:span 1!important;grid-row:span 1!important}.gl .a{grid-column:span 2!important;grid-row:span 2!important}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;counter-reset:s}
+.steps li{list-style:none;padding:26px 24px 0 0;counter-increment:s;border-top:1px solid var(--line);position:relative}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:13px;color:var(--acc);display:block;margin-bottom:18px}
+.steps li::after{content:"";position:absolute;left:0;top:-1px;width:40px;height:1px;background:var(--acc)}
+.steps p{margin-top:10px;color:var(--mute);font-size:15px}
+.dk .steps li{border-color:var(--dl)}.dk .steps p{color:var(--onm)}
+.steps.v{grid-template-columns:minmax(0,1fr)}.steps.v li{padding-bottom:22px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{padding-bottom:22px}}
+@media(max-width:540px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* showroom */
+.sr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:center}
+.sr .ims{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;height:clamp(340px,42vw,560px)}
+.sr .ims img{width:100%;height:100%;object-fit:cover;min-height:0}
+.sr .ims div{display:grid;gap:12px;grid-template-rows:minmax(0,1fr) minmax(0,1fr);min-height:0}
+@media(max-width:900px){.sr{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:32px;border-top:1px solid var(--line)}
+.info div{padding:16px 16px 0 0}
+.info b{display:block;font-size:17px;font-weight:600}
+.info span{font-size:14px}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.who div{padding:26px 24px 0 0}
+.who div+div{padding-left:24px;border-left:1px solid var(--line)}
+.who p{margin-top:10px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.who div:nth-child(3){border-left:0;padding-left:0}.who div{padding-bottom:22px}}
+@media(max-width:480px){.who{grid-template-columns:minmax(0,1fr)}.who div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:clamp(17px,1.4vw,20px);font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;margin-top:6px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;max-width:66ch;color:var(--mute)}
+
+/* forms */
+form .f{display:grid;gap:8px;margin-bottom:18px}
+label{font-size:13px;font-weight:500;color:var(--mute)}
+.dk label{color:var(--onm)}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;min-height:48px;width:100%;transition:border-color .2s}
+.dk input,.dk select,.dk textarea{color:var(--on);border-color:rgba(238,235,228,.25)}
+select option{background:var(--bg);color:var(--ink)}
+.dk select option{background:var(--d);color:var(--on)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none}
+.dk input:focus,.dk select:focus,.dk textarea:focus{border-color:#E0805F}
+input[aria-invalid=true]{border-color:#D9533B}
+.err{color:#E06048;font-size:13px;display:none}
+[aria-invalid=true]+.err{display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:400}
+.chk input{width:18px;height:18px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--accbg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{display:none;padding:24px;border:1px solid currentColor}
+.ok.show{display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,48px);align-items:start}
+.calc .in{border-top:1px solid var(--line);padding-top:28px}
+.calc .out{background:var(--d);color:var(--on);padding:clamp(22px,2.6vw,36px);position:sticky;top:96px}
+.out .total{font-size:clamp(40px,4.4vw,60px);font-weight:300;letter-spacing:-.045em;line-height:1;margin:10px 0 8px}
+.out table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+.out td{padding:10px 0;border-bottom:1px solid var(--dl);vertical-align:top}
+.out td:last-child{text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap;padding-left:12px}
+.out .hint{font-size:13px;color:var(--onm)}
+.out .disc{color:#E9A083}
+.cswatch{display:flex;flex-wrap:wrap;gap:6px}
+.cswatch button{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:none;color:var(--ink);font:400 14px Manrope,sans-serif;cursor:pointer}
+.cswatch button i{width:34px;height:34px;background-size:cover;background-position:center}
+.cswatch button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.calc .out{position:static}}
+
+/* catalog */
+.cat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.flt{position:sticky;top:96px}
+.flt fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}
+.flt legend{font-weight:600;padding:0;margin-bottom:10px;float:left;width:100%;font-size:15px}
+.flt fieldset>div{clear:both}
+.flt label{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;color:var(--ink);min-height:36px;cursor:pointer}
+.flt input{width:18px;height:18px;min-height:0;accent-color:var(--accbg);flex:none}
+.cbar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:34px;padding:0 12px;border:1px solid var(--ink);background:none;color:var(--ink);font:400 13px Manrope,sans-serif;cursor:pointer}
+.fbtn{display:none}
+.empty{padding:56px 24px;text-align:center;border:1px dashed var(--line)}
+.flt .fhd,.flt .fapply{display:none}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1fr)}.flt{display:none;position:fixed;inset:0;z-index:40;background:var(--bg);padding:20px;overflow:auto}.flt.open{display:block}.fbtn{display:inline-flex}.flt .fhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.flt .fapply{display:flex;width:100%;margin-top:12px}}
+
+/* product */
+.crumbs{font-size:13px;color:var(--mute)}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.pp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4.5vw,72px);padding-block:28px clamp(56px,7vw,104px);align-items:start}
+.gal .main{aspect-ratio:5/4;background:var(--bg2);overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .th{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal .th button{flex:none;width:96px;height:72px;padding:0;border:0;cursor:pointer;background:none;scroll-snap-align:start;opacity:.55;transition:opacity .2s}
+.gal .th button img{width:100%;height:100%;object-fit:cover}
+.gal .th button[aria-pressed=true],.gal .th button:hover{opacity:1}
+.buy h1{font-size:clamp(34px,3.8vw,54px);line-height:1.02}
+.prices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.prices div{padding:16px 0}
+.prices div+div{padding-left:20px;border-left:1px solid var(--line)}
+.prices b{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:400;letter-spacing:-.035em;line-height:1.1}
+.prices span{font-size:13px;color:var(--mute)}
+.buy .box{margin-top:22px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th{text-align:left;font-weight:400;color:var(--mute);width:42%;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.pp{grid-template-columns:minmax(0,1fr)}}
+
+.ph{padding-block:clamp(40px,5.5vw,88px) clamp(28px,3.5vw,48px)}
+.ph h1{margin-top:20px;font-size:clamp(38px,5vw,76px)}
+.ph .lead{margin-top:22px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px)}
+@media(max-width:800px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.list{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.dk .list,.dk .list li{border-color:var(--dl)}
+.ptable{width:100%;border-collapse:collapse;font-size:15px}
+.ptable th,.ptable td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable th{font-size:13px;color:var(--mute);font-weight:500}
+.ptable td+td{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,11,10,.7);backdrop-filter:blur(4px)}
+dialog .in{padding:clamp(24px,3vw,40px);max-height:calc(100vh - 40px);overflow:auto}
+dialog .x{float:right;width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;font-weight:300;cursor:pointer;margin:-10px -10px 0 0}
+
+footer{background:#0B0C0B;color:var(--onm);padding-block:64px 32px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:32px}
+footer b{color:var(--on);display:block;margin-bottom:14px;font-weight:500}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:var(--on)}
+footer .bt{border-top:1px solid var(--dl);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+@media(max-width:860px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+.page{display:none}.page.on{display:block;animation:fi .5s var(--ease)}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="proto"><b>Прототип.</b> Цены и тексты на согласовании, часть фото временные, формы ничего не отправляют.</div>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#home" aria-label="Купи кирпич, на главную">
+   <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#B0502F"/><g fill="#F3F0EA"><rect x="4" y="7" width="13" height="4"/><rect x="18.5" y="7" width="7.5" height="4"/><rect x="4" y="13" width="6" height="4"/><rect x="11.5" y="13" width="14.5" height="4"/><rect x="4" y="19" width="13" height="4"/><rect x="18.5" y="19" width="7.5" height="4"/></g></svg>
+   <div><b>Купи кирпич</b><span>завод гибкого кирпича · СПб</span></div>
+  </a>
+  <nav class="main" aria-label="Основное меню">
+   <a href="#catalog">Каталог</a><a href="#calc">Калькулятор</a><a href="#montazh">Монтаж</a><a href="#partneram">Сотрудничество</a><a href="#shourum" class="opt">Шоу-рум</a><a href="#dostavka" class="opt">Доставка</a><a href="#kontakty">Контакты</a>
+  </nav>
+  <a class="tel" href="tel:+79219712178">+7 921 971-21-78</a>
+  <button class="btn p na" type="button" data-open="req">Образцы бесплатно</button>
+  <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18"/></svg></button>
+ </div>
+ <div class="mnav" id="mnav">
+  <a href="#catalog">Каталог</a><a href="#calc">Калькулятор</a><a href="#montazh">Монтаж</a><a href="#partneram">Сотрудничество</a><a href="#shourum">Шоу-рум и производство</a><a href="#dostavka">Доставка и оплата</a><a href="#kontakty">Контакты</a>
+  <button class="btn p" type="button" data-open="req">Заказать образцы</button>
+  <div class="c"><a href="tel:+79219712178" style="font-size:20px;border:0;padding:4px 0">+7 921 971-21-78</a><span>Будни 10–18, Парголово</span></div>
+ </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home" data-title="Гибкий кирпич от производителя в Санкт-Петербурге">
+ <section class="dk hero">
+  <div class="wrap hgrid">
+   <div>
+    <div class="lbl">Производство в Санкт-Петербурге</div>
+    <h1>Гибкий кирпич <span>толщиной 3&nbsp;мм</span></h1>
+    <p class="lead">Облицовка под кирпич и камень для фасадов и интерьеров. Клеится на плиточный клей, огибает колонны и арки. Партию до 100 м² делаем за 5 дней.</p>
+    <div class="row"><a class="btn p" href="#catalog">Выбрать цвет</a><a class="btn g" href="#calc">Рассчитать стоимость</a></div>
+    <div class="kpi">
+     <div><b>1200 ₽</b><span>за м² вне сезона</span></div>
+     <div><b>5 дней</b><span>на заказ до 100 м²</span></div>
+     <div><b>0 ₽</b><span>образцы и доставка от 50 000 ₽</span></div>
+    </div>
+   </div>
+   <div class="cfg">
+    <div class="wall" id="hwall" role="img" aria-label="Фрагмент стены из гибкого кирпича выбранного цвета">
+     <div class="spec-card">
+      <div class="nm"><b id="hname">Молочный</b><span class="mono" style="color:var(--onm)" id="hart">ГК-01</span></div>
+      <svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Чертеж кирпича 350 на 60 на 3 миллиметра">
+       <defs><pattern id="hpat" patternUnits="userSpaceOnUse" x="22" y="26" width="236" height="40"><image id="hpimg" href="img/b-white.jpg" width="236" height="40" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+       <rect x="22" y="26" width="236" height="40" fill="url(#hpat)" stroke="rgba(255,255,255,.45)"/>
+       <rect x="272" y="26" width="3" height="40" fill="#EEEBE4" stroke="none"/>
+       <g stroke="#A3A096"><path d="M22 18V8M258 18V8M22 13h236M12 26h8M12 66h8M16 26v40M266 78h15M273.5 72v12"/></g>
+       <g fill="#EEEBE4" stroke="none" font-family="IBM Plex Mono,monospace" font-size="10"><text x="140" y="9" text-anchor="middle">350</text><text transform="translate(9 46) rotate(-90)" text-anchor="middle">60</text><text x="273" y="95" text-anchor="middle">3</text></g>
+      </svg>
+     </div>
+    </div>
+    <div class="cbar">
+     <div class="ctl"><div class="t">Цвет кирпича</div><div class="sw" id="hsw"></div></div>
+     <div class="ctl"><div class="t">Шов</div><div class="jt" id="hjs"></div></div>
+    </div>
+    <p class="cnote">Стена собрана из фото наших образцов, оттенок на экране может отличаться. <a href="#catalog" id="hgo">Открыть цвет</a></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="dk band" style="padding-top:clamp(24px,3vw,48px)">
+  <div class="wrap">
+   <div class="tf">
+    <div><b>3<small>мм</small></b><span>толщина кирпича 350 × 60 мм</span></div>
+    <div><b>90<small>°C</small></b><span>нагрев у печи и камина</span></div>
+    <div><b>3–5<small>кг</small></b><span>плиточного клея на 1 м²</span></div>
+    <div><b>500<small>м²</small></b><span>в месяц производим сейчас</span></div>
+   </div>
+   <div class="split" style="margin-top:clamp(56px,8vw,112px)">
+    <div class="vid">
+     <video src="img/bend.mp4" poster="img/bend-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Лист гибкого камня сгибают руками в цеху"></video>
+     <span class="cap">Наш цех: лист гибкого камня 3 мм</span>
+    </div>
+    <div>
+     <div class="lbl">Материал</div>
+     <h2 style="margin-top:18px">Гнется, как кожа, выглядит как кирпич</h2>
+     <p class="lead mute" style="margin-top:22px">Делаем из песка, жаростойкой глины, пигментов и полимерной дисперсии. После сушки материал остается эластичным: его клеят на закругленные стены, откосы и колонны, а лишнее обрезают ножом.</p>
+     <div class="row" style="margin-top:32px"><a class="btn g" href="#montazh">Как клеить</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap">
+   <div class="sh">
+    <div><div class="lbl">Каталог</div><h2>Шесть базовых цветов за 5 дней</h2><p class="mute">Любой другой оттенок сделаем под заказ от 10 м² за 5–7 дней.</p></div>
+    <a class="btn g" href="#catalog">Весь каталог</a>
+   </div>
+   <div class="grid" id="hgrid"></div>
+  </div>
+ </section>
+
+ <section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+   <div class="sh"><div><div class="lbl">Форматы</div><h2>Поштучно, листами или камнем</h2></div></div>
+   <div class="fm">
+    <article>
+     <svg viewBox="0 0 280 120" aria-hidden="true" fill="none" stroke="currentColor"><rect x="20" y="40" width="240" height="41" fill="currentColor" fill-opacity=".08"/><g opacity=".5"><path d="M20 30V20M260 30V20M20 25h240M8 40h6M8 81h6M11 40v41"/></g><g fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11"><text x="140" y="16" text-anchor="middle">350 мм</text><text transform="translate(4 64) rotate(-90)" text-anchor="middle">60</text></g></svg>
+     <h3>Кирпич поштучно</h3><p>Для стен с углами, нишами и колоннами. Ряды выкладываете сами, шов любой ширины.</p>
+     <dl><dt>Размер</dt><dd>350 × 60 × 3 мм</dd><dt>На 1 м²</dt><dd>≈ 40 шт.</dd><dt>Цена</dt><dd>1200 / 2000 ₽</dd></dl>
+    </article>
+    <article>
+     <svg viewBox="0 0 280 120" aria-hidden="true" fill="none" stroke="currentColor"><rect x="20" y="6" width="240" height="94" stroke-dasharray="3 3" opacity=".5"/><g fill="currentColor" fill-opacity=".1" stroke="none"><rect x="24" y="12" width="100" height="16"/><rect x="128" y="12" width="100" height="16"/><rect x="232" y="12" width="24" height="16"/><rect x="24" y="32" width="48" height="16"/><rect x="76" y="32" width="100" height="16"/><rect x="180" y="32" width="76" height="16"/><rect x="24" y="52" width="100" height="16"/><rect x="128" y="52" width="100" height="16"/><rect x="232" y="52" width="24" height="16"/><rect x="24" y="72" width="48" height="16"/><rect x="76" y="72" width="100" height="16"/><rect x="180" y="72" width="76" height="16"/></g><g fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11"><text x="140" y="116" text-anchor="middle">900 × 600 мм</text></g></svg>
+     <h3>Кирпич на сетке</h3><p>Кирпичи уже разложены на армирующей сетке с ровным швом. Большую площадь клеить быстрее.</p>
+     <dl><dt>Лист</dt><dd>900 × 600 мм</dd><dt>Площадь</dt><dd>0,54 м²</dd><dt>Цена</dt><dd>1200 / 2000 ₽</dd></dl>
+    </article>
+    <article>
+     <svg viewBox="0 0 280 120" aria-hidden="true" fill="none" stroke="currentColor"><path d="M30 24h160v80H30z" fill="currentColor" fill-opacity=".08"/><path d="M42 44c30-8 50 10 90 2s40 14 50 10M40 74c40-10 60 6 100-4s34 10 44 6" opacity=".4"/><path d="M206 24h54v80h-54z" fill="currentColor" fill-opacity=".08"/><g fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11"><text x="110" y="16" text-anchor="middle">980 × 490</text><text x="233" y="16" text-anchor="middle">320 × 490</text></g></svg>
+     <h3>Гибкий камень, скол</h3><p>Большие листы с фактурой природного камня. Закрывают стену почти без швов.</p>
+     <dl><dt>Листы</dt><dd>980 × 490 / 320 × 490</dd><dt>Площадь</dt><dd>0,48 / 0,16 м²</dd><dt>Цена</dt><dd>по запросу</dd></dl>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap">
+   <div class="sh"><div><div class="lbl">Применение</div><h2>Фасад, кухня, балкон, камин</h2><p class="mute">Материал выдерживает влагу, мороз и нагрев до 90 °C, поэтому один и тот же кирпич подходит для улицы и квартиры.</p></div></div>
+   <div class="gl">
+    <figure class="a"><img src="img/w-fasad.jpg" alt="Фасад частного дома, облицованный темно-серым гибким кирпичом со светлым швом" loading="lazy"><figcaption><b>Фасад</b><span>графит, светлый шов</span></figcaption></figure>
+    <figure class="b"><img src="img/w-kuhnya.jpg" alt="Кухня со стеной из серого гибкого кирпича" loading="lazy"><figcaption><b>Кухня</b><span>серый</span></figcaption></figure>
+    <figure class="c"><img src="img/w-balkon.jpg" alt="Балкон, отделанный красно-коричневым гибким кирпичом" loading="lazy"><figcaption><b>Балкон</b><span>красный</span></figcaption></figure>
+    <figure class="d"><img src="img/w-interier.jpg" alt="Гостиная с акцентной стеной из кирпича терракотового цвета" loading="lazy"><figcaption><b>Гостиная</b><span>терракот</span></figcaption></figure>
+    <figure class="e"><img src="img/w-montazh.jpg" alt="Мастер клеит гибкий кирпич на стену дома" loading="lazy"><figcaption><b>Монтаж</b><span>плиточный клей</span></figcaption></figure>
+    <figure class="f"><img src="img/wall.jpg" alt="Угол стены в цеху, облицованный кирпичом трех цветов" loading="lazy"><figcaption><b>Угол без подрезки</b><span>наш стенд</span></figcaption></figure>
+   </div>
+   <p class="small mute" style="margin-top:16px">Временные фото. Заменим на снимки объектов наших клиентов с их разрешения.</p>
+  </div>
+ </section>
+
+ <section class="dk band">
+  <div class="wrap">
+   <div class="sh"><div><div class="lbl">Монтаж</div><h2>Четыре шага до готовой стены</h2><p class="mute">Подойдет обычный плиточный клей. Справится монтажник, а при аккуратной работе и сам хозяин квартиры.</p></div><a class="btn g" href="#montazh">Инструкция</a></div>
+   <ol class="steps">
+    <li><h3>Основание</h3><p>Ровная, сухая, прочная стена. Грунтовка.</p></li>
+    <li><h3>Клей</h3><p>Плиточный клей, например Плитонит, слоем 2–3 мм на участок около 1 м².</p></li>
+    <li><h3>Кирпич</h3><p>Прижмите к клею, шов около 10 мм. Лишнее отрежьте ножом.</p></li>
+    <li><h3>Шов</h3><p>Разгладьте клей в швах влажной кистью. Затирка не нужна.</p></li>
+   </ol>
+   <p class="small mute" style="margin-top:28px">Порядок монтажа сверим с технологом. Видеоинструкцию снимаем в цеху.</p>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap sr">
+   <div class="ims"><img src="img/board.jpg" alt="Стенд с образцами гибкого кирпича тринадцати цветов" loading="lazy"><div><img src="img/stacks.jpg" alt="Готовый кирпич разных цветов на стеллаже" loading="lazy"><img src="img/white-stone.jpg" alt="Лист светлого гибкого камня" loading="lazy"></div></div>
+   <div>
+    <div class="lbl">Шоу-рум</div>
+    <h2 style="margin-top:18px">Посмотрите цвета вживую</h2>
+    <p class="lead mute" style="margin-top:20px">В Парголово у нас производство и стенд со всеми цветами. Можно потрогать материал, посмотреть, как его делают, и забрать образцы.</p>
+    <div class="info">
+     <div><b>Будни 10–18</b><span class="mute">по записи</span></div>
+     <div><b>Парковка</b><span class="mute">у входа</span></div>
+     <div><b>Метро</b><span class="mute">20 мин от «Проспекта Просвещения»</span></div>
+    </div>
+    <div class="row" style="margin-top:32px"><button class="btn p" type="button" data-open="req" data-topic="Визит в шоу-рум">Записаться</button><a class="btn g" href="#shourum">О производстве</a></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+   <div class="sh"><div><div class="lbl">Сотрудничество</div><h2>Скидка партнерам до 20 %</h2><p class="mute">Без минимального объема. Бесплатные образцы и каталог, отсрочка оплаты для постоянных заказов.</p></div><a class="btn p" href="#partneram">Условия</a></div>
+   <div class="who">
+    <div><h3>Монтажники</h3><p>Партнерская цена и клиенты, которым нужна укладка.</p></div>
+    <div><h3>Дизайнеры</h3><p>Образцы для проектов и процент с заказа клиента.</p></div>
+    <div><h3>Строители</h3><p>Цвет под проект, 100 м² за 5 дней, оплата по счету.</p></div>
+    <div><h3>Магазины</h3><p>Оптовая цена и стенд с образцами для зала.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap cols2">
+   <div><div class="lbl">Вопросы</div><h2 style="margin-top:18px">Что спрашивают чаще всего</h2></div>
+   <div class="faq" id="faq1"></div>
+  </div>
+ </section>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="page" id="p-catalog" data-title="Каталог гибкого кирпича">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Каталог</div>
+  <h1>Каталог гибкого кирпича</h1>
+  <p class="lead mute">Кирпич 350 × 60 × 3 мм поштучно и на сетке, гибкий камень листами. Базовые цвета делаем за 5 дней, остальные под заказ.</p>
+ </div>
+ <div class="wrap cat" style="padding-bottom:112px">
+  <aside class="flt" id="flt" aria-label="Фильтры">
+   <div class="fhd"><b style="font-size:22px;font-weight:500">Фильтры</b><button class="btn na g" type="button" id="fclose" aria-label="Закрыть фильтры" style="min-height:44px;padding:0 14px">✕</button></div>
+   <form id="fform"></form>
+   <button class="btn p fapply na" type="button" id="fapply">Показать</button>
+  </aside>
+  <div>
+   <div class="cbar2"><span id="fcount" class="mute small"></span><div class="row"><div class="chips" id="fchips"></div><button class="btn g fbtn na" type="button" id="fopen" style="min-height:44px">Фильтры</button></div></div>
+   <div class="grid" id="cgrid"></div>
+   <div class="empty" id="cempty" hidden><h3>Ничего не нашлось</h3><p class="mute" style="margin:8px 0 18px">Такой цвет можем сделать под заказ от 10 м².</p><button class="btn g na" type="button" id="creset">Сбросить фильтры</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PRODUCT ============ -->
+<section class="page" id="p-item" data-title="Гибкий кирпич"><div class="wrap" id="item" style="padding-top:28px"></div></section>
+
+<!-- ============ CALC ============ -->
+<section class="page" id="p-calc" data-title="Калькулятор гибкого кирпича">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Калькулятор</div>
+  <h1>Сколько кирпича и клея нужно</h1>
+  <p class="lead mute">Укажите размер стены и цвет. Посчитаем количество с запасом, клей и стоимость с учетом сезона, скидки и доставки.</p>
+ </div>
+ <div class="wrap calc" style="padding-bottom:112px">
+  <form class="in" id="cf" onsubmit="return false">
+   <div class="f"><label>Формат</label><div class="seg" id="cfmt"></div></div>
+   <div class="f"><label>Цвет</label><div class="cswatch" id="ccol"></div></div>
+   <div class="f"><label>Цена</label><div class="seg" id="cses"></div></div>
+   <div class="f"><label>Площадь</label><div class="seg" id="cmode"></div></div>
+   <div id="cmA" class="two">
+    <div class="f"><label for="cw">Ширина стены, м</label><input id="cw" type="number" inputmode="decimal" min="0" step="0.1" value="4.2"></div>
+    <div class="f"><label for="ch">Высота стены, м</label><input id="ch" type="number" inputmode="decimal" min="0" step="0.1" value="2.7"></div>
+    <div class="f"><label for="co">Окна и двери, м²</label><input id="co" type="number" inputmode="decimal" min="0" step="0.1" value="1.8"></div>
+    <div class="f"><label for="cn">Таких стен</label><input id="cn" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+   </div>
+   <div id="cmB" class="f" hidden><label for="ca">Площадь облицовки, м²</label><input id="ca" type="number" inputmode="decimal" min="0" step="0.5" value="25"></div>
+   <div class="two">
+    <div class="f"><label for="cr">Запас на подрезку</label><select id="cr"><option value="0.05">5 %, прямая стена</option><option value="0.1" selected>10 %, углы и проемы</option><option value="0.15">15 %, колонны и арки</option></select></div>
+    <div class="f"><label for="cd">Получение</label><select id="cd"><option value="pick">Самовывоз из Парголово</option><option value="spb" selected>Доставка по СПб и ЛО до 20 км</option><option value="far">Дальше 20 км от СПб</option></select></div>
+   </div>
+   <div class="f"><label class="chk"><input id="cg" type="checkbox" checked> Посчитать плиточный клей</label></div>
+   <div class="f"><label class="chk"><input id="cm" type="checkbox"> Нужен монтажник, от 1500 ₽/м²</label></div>
+  </form>
+  <aside class="out" aria-live="polite">
+   <div class="hint">Итого за материал</div>
+   <div class="total" id="ot">0 ₽</div>
+   <div class="hint" id="osub"></div>
+   <table><tbody id="otb"></tbody></table>
+   <button class="btn p" type="button" id="osend" style="width:100%">Отправить расчет менеджеру</button>
+   <p class="hint" style="margin-top:16px">Цены демонстрационные, итог подтвердит менеджер. Предоплата 50 %: наличные, перевод или счет от ИП без НДС.</p>
+  </aside>
+ </div>
+</section>
+
+<!-- ============ MONTAZH ============ -->
+<section class="page" id="p-montazh" data-title="Монтаж гибкого кирпича">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Монтаж</div>
+  <h1>Как клеить гибкий кирпич</h1>
+  <p class="lead mute">Кирпич клеят на плиточный клей или пеноклей. Отдельная затирка не нужна: шов формируют тем же клеем. Если не хотите клеить сами, порекомендуем мастера.</p>
+ </div>
+ <section style="padding-bottom:clamp(64px,9vw,136px)">
+  <div class="wrap split" style="align-items:start">
+   <div>
+    <ol class="steps v">
+     <li><h3>Основание</h3><p>Стена ровная, без отслоений, пыли и старой краски. Перепады больше 3 мм выровняйте штукатуркой, затем загрунтуйте.</p></li>
+     <li><h3>Разметка</h3><p>Отбейте горизонтальные линии через 70 мм: 60 мм кирпич и 10 мм шов. Ряды смещайте на половину кирпича.</p></li>
+     <li><h3>Клей</h3><p>Плиточный клей (подходит Плитонит) или пеноклей. Наносите гладким шпателем слоем 2–3 мм на участок около 1 м², чтобы клей не успел подсохнуть.</p></li>
+     <li><h3>Укладка</h3><p>Прижмите кирпич к клею и прогладьте. На углах загните его на соседнюю стену, лишнее отрежьте ножом.</p></li>
+     <li><h3>Шов</h3><p>Пока клей влажный, пройдите по швам кистью, смоченной водой, чтобы шов стал ровным и плотным.</p></li>
+    </ol>
+    <p class="small mute" style="margin-top:20px"><span class="todo">черновик</span> Шаги, слой клея и требования к основанию сверить с инструкцией правообладателя технологии.</p>
+   </div>
+   <div style="position:sticky;top:96px">
+    <div class="vid" style="aspect-ratio:1/1"><img src="img/w-montazh.jpg" alt="Мастер клеит гибкий кирпич на стену дома"><span class="cap">Здесь будет видео монтажа</span></div>
+    <table class="spec" style="margin-top:28px"><tbody>
+     <tr><th>Клей</th><td>плиточный клей, пеноклей</td></tr>
+     <tr><th>Расход клея</th><td>3–5 кг на 1 м²</td></tr>
+     <tr><th>Шов</th><td>около 10 мм, ≈ 40 кирпичей на 1 м²</td></tr>
+     <tr><th>Монтаж мастером</th><td>от 1500 ₽/м²</td></tr>
+    </tbody></table>
+    <div class="row" style="margin-top:28px"><button class="btn p" type="button" data-open="req" data-topic="Подбор монтажника">Подобрать монтажника</button><a class="btn g" href="#calc">Посчитать клей</a></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="page" id="p-partneram" data-title="Сотрудничество">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Сотрудничество</div>
+  <h1>Сотрудничество</h1>
+  <p class="lead mute">Мы производим кирпич и не занимаемся отделкой сами. Поэтому ищем мастеров, дизайнеров, строителей и магазины, с которыми будем работать постоянно.</p>
+ </div>
+ <section style="padding-bottom:clamp(64px,9vw,136px)">
+  <div class="wrap">
+   <div class="who">
+    <div><h3>Монтажники и отделочники</h3><p>Покупаете по партнерской цене и получаете клиентов, которым нужна укладка.</p></div>
+    <div><h3>Дизайнеры и архитекторы</h3><p>Бесплатные образцы для проектов, цвет под ваш проект, процент с заказа клиента.</p></div>
+    <div><h3>Строительные компании</h3><p>Партия до 100 м² за 5 дней, оплата по счету, отсрочка для постоянных заказов.</p></div>
+    <div><h3>Магазины</h3><p>Оптовая цена, каталог и образцы для зала.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="dk band">
+  <div class="wrap split" style="align-items:start">
+   <div>
+    <h2>Что предлагаем</h2>
+    <ul class="list">
+     <li><b>Скидка до 20 %</b> от розничной цены, без минимального заказа</li>
+     <li><b>Процент с заказа</b> для дизайнеров, которые приводят клиентов <span class="todo">размер уточняется</span></li>
+     <li><b>Образцы и каталог</b> бесплатно</li>
+     <li><b>Отсрочка оплаты</b> для постоянных партнеров</li>
+     <li><b>Цвет под заказ</b> от 10 м² за 5–7 дней</li>
+    </ul>
+   </div>
+   <form id="pf" novalidate>
+    <h3 style="margin-bottom:24px;font-size:24px;font-weight:500">Заявка на сотрудничество</h3>
+    <div class="two">
+     <div class="f"><label for="pn">Имя</label><input id="pn" autocomplete="name" required><span class="err">Напишите, как к вам обращаться</span></div>
+     <div class="f"><label for="pp">Телефон</label><input id="pp" type="tel" autocomplete="tel" required placeholder="+7"><span class="err">Нужен телефон, чтобы перезвонить</span></div>
+    </div>
+    <div class="f"><label for="pt">Кто вы</label><select id="pt"><option>Монтажник, отделочник</option><option>Дизайнер, архитектор</option><option>Строительная компания</option><option>Магазин</option></select></div>
+    <div class="f"><label for="pc">Комментарий</label><textarea id="pc" rows="2" placeholder="Город, объемы, какие цвета интересны"></textarea></div>
+    <div class="f"><label class="chk"><input id="pa" type="checkbox" required> <span>Согласен на обработку персональных данных</span></label></div>
+    <button class="btn p" type="submit">Отправить заявку</button>
+    <div class="ok" style="margin-top:16px"><h3>Заявка принята</h3><p class="mute" style="margin-top:6px">Это демо: данные никуда не отправлены.</p></div>
+   </form>
+  </div>
+ </section>
+</section>
+
+<!-- ============ SHOWROOM ============ -->
+<section class="page" id="p-shourum" data-title="Шоу-рум и производство">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Шоу-рум и производство</div>
+  <h1>Производство в Парголово</h1>
+  <p class="lead mute">Небольшой цех, где кирпич делают по технологии, полученной по франшизе. Здесь же стенд с образцами: приезжайте выбрать цвет и посмотреть, как идет работа.</p>
+ </div>
+ <section style="padding-bottom:clamp(64px,9vw,136px)">
+  <div class="wrap">
+   <div class="gl" style="grid-auto-rows:clamp(150px,16vw,230px)">
+    <figure class="a"><img src="img/board2.jpg" alt="Стенд с образцами в цеху" loading="lazy"><figcaption><b>Стенд с цветами</b></figcaption></figure>
+    <figure class="b"><img src="img/shelves.jpg" alt="Стеллажи с листами на просушке" loading="lazy"><figcaption><b>Сушка листов</b></figcaption></figure>
+    <figure class="c"><img src="img/stacks.jpg" alt="Готовый кирпич на складе" loading="lazy"><figcaption><b>Готовая продукция</b></figcaption></figure>
+   </div>
+   <div class="tf lt" style="margin-top:56px">
+    <div><b>500<small>м²</small></b><span>в месяц</span></div>
+    <div><b>5<small>дней</small></b><span>50 м² ходового цвета</span></div>
+    <div><b>5–7<small>дней</small></b><span>цвет под заказ от 10 м²</span></div>
+    <div><b>13<small>цветов</small></b><span>на стенде образцов</span></div>
+   </div>
+   <div class="cols2" style="margin-top:clamp(48px,7vw,96px)">
+    <div><h2>Из чего делаем</h2><p class="lead mute" style="margin-top:18px">Песок, жаростойкая глина (мертель), пигменты и полимерная дисперсия, по составу близкая к клею ПВА. Смесь формуют в листы и сушат на стеллажах.</p></div>
+    <div><h2>Документы</h2><ul class="list"><li>Сертификат или декларация соответствия от правообладателя технологии</li><li>Протоколы испытаний на морозостойкость и горючесть</li><li class="mute">Сканы выложим после проверки. Свои испытания планируем.</li></ul></div>
+   </div>
+  </div>
+ </section>
+ <section class="dk band">
+  <div class="wrap split">
+   <div><h2>Как приехать</h2><p class="lead mute" style="margin-top:18px">п. Парголово, ул. Тихоокеанская, д. 1, к. 1, пом. 5Н. Будни с 10 до 18, о визите договоримся заранее.</p>
+   <div class="row" style="margin-top:32px"><button class="btn p" type="button" data-open="req" data-topic="Визит в шоу-рум">Записаться на визит</button><a class="btn g" href="https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%80%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%2C%20%D0%A2%D0%B8%D1%85%D0%BE%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%201%20%D0%BA1" target="_blank" rel="noopener">Яндекс Карты</a></div></div>
+   <ul class="list">
+    <li><b>На машине.</b> <span class="mute">Парковка у входа.</span></li>
+    <li><b>На метро.</b> <span class="mute">Около 20 минут от станции «Проспект Просвещения».</span></li>
+    <li><b>Вход.</b> <span class="mute">Схему с отметкой двери сделаем по фото фасада.</span> <span class="todo">нужны фото</span></li>
+   </ul>
+  </div>
+ </section>
+</section>
+
+<!-- ============ DELIVERY ============ -->
+<section class="page" id="p-dostavka" data-title="Доставка и оплата">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Доставка и оплата</div>
+  <h1>Цены, доставка и оплата</h1>
+ </div>
+ <section style="padding-bottom:clamp(64px,9vw,136px)">
+  <div class="wrap cols2">
+   <div>
+    <h2>Цены</h2>
+    <div class="scroll" style="margin-top:24px"><table class="ptable">
+     <thead><tr><th>Позиция</th><th>Вне сезона</th><th>В сезон</th></tr></thead>
+     <tbody>
+      <tr><td>Кирпич, базовые цвета</td><td>1200 ₽/м²</td><td>от 2000 ₽/м²</td></tr>
+      <tr><td>Белый на мраморной крошке</td><td>1500 ₽/м²</td><td>уточнить</td></tr>
+      <tr><td>Двухцветный, сложные цвета</td><td>по запросу</td><td>по запросу</td></tr>
+      <tr><td>Гибкий камень, скол</td><td>по запросу</td><td>по запросу</td></tr>
+     </tbody></table></div>
+    <p class="small mute" style="margin-top:14px">От 100 м² скидка 10 %. <span class="todo">уточнить месяцы сезона</span></p>
+   </div>
+   <div>
+    <h2>Получение</h2>
+    <ul class="list">
+     <li><b>Самовывоз</b> из Парголово по будням 10–18</li>
+     <li><b>Бесплатная доставка</b> по СПб и ЛО до 20 км от города при заказе от 50 000 ₽</li>
+     <li><b>Небольшие партии</b> возим своей машиной, стоимость считаем отдельно</li>
+     <li><b>Транспортная компания</b> по договоренности. В другие регионы пока не возим</li>
+    </ul>
+    <h2 style="margin-top:56px">Оплата</h2>
+    <ul class="list"><li>Предоплата 50 %, остаток при получении</li><li>Наличные или перевод на карту</li><li>По счету от ИП, без НДС</li></ul>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section class="page" id="p-kontakty" data-title="Контакты">
+ <div class="wrap ph">
+  <div class="crumbs"><a href="#home">Главная</a> / Контакты</div>
+  <h1>Контакты</h1>
+ </div>
+ <section style="padding-bottom:clamp(64px,9vw,136px)">
+  <div class="wrap cols2">
+   <ul class="list" style="margin-top:0">
+    <li><span class="mute small">Телефоны</span><br><a href="tel:+79219712178" style="font-size:24px;font-weight:500;text-decoration:none;letter-spacing:-.02em">+7 921 971-21-78</a><br><a href="tel:+79211860382" style="font-size:24px;font-weight:500;text-decoration:none;letter-spacing:-.02em">+7 921 186-03-82</a></li>
+    <li><span class="mute small">Почта</span><br><a href="mailto:kupikirpi@yandex.ru" style="font-size:18px">kupikirpi@yandex.ru</a></li>
+    <li><span class="mute small">Мессенджеры</span><br><a href="https://t.me/gibkir88" target="_blank" rel="noopener">Telegram @gibkir88</a> · <a href="https://vk.ru/club237170300" target="_blank" rel="noopener">ВКонтакте</a></li>
+    <li><span class="mute small">Производство и шоу-рум</span><br>п. Парголово, ул. Тихоокеанская, д. 1, к. 1, пом. 5Н<br><span class="mute small">20 минут от метро «Проспект Просвещения», парковка у входа</span></li>
+    <li><span class="mute small">Часы работы</span><br>Будни 10–18, визит по записи</li>
+    <li><span class="mute small">Реквизиты</span><br><span class="todo">ИП, ИНН, ОГРНИП добавить</span></li>
+   </ul>
+   <form id="kf" novalidate>
+    <h2 style="margin-bottom:24px">Задать вопрос</h2>
+    <div class="f"><label for="kn">Имя</label><input id="kn" autocomplete="name" required><span class="err">Напишите, как к вам обращаться</span></div>
+    <div class="f"><label for="kp">Телефон или почта</label><input id="kp" autocomplete="tel" required><span class="err">Оставьте телефон или почту</span></div>
+    <div class="f"><label for="kc">Вопрос</label><textarea id="kc" rows="3"></textarea></div>
+    <div class="f"><label class="chk"><input id="ka" type="checkbox" required> <span>Согласен на обработку персональных данных</span></label></div>
+    <button class="btn p" type="submit">Отправить</button>
+    <div class="ok" style="margin-top:16px"><h3>Сообщение принято</h3><p class="mute" style="margin-top:6px">Это демо: данные никуда не отправлены.</p></div>
+   </form>
+  </div>
+ </section>
+</section>
+
+<section class="dk band" id="final">
+ <div class="wrap split" style="align-items:start">
+  <div>
+   <div class="lbl">Заявка</div>
+   <h2 style="margin-top:18px">Пришлем образцы и посчитаем заказ</h2>
+   <p class="lead mute" style="margin-top:20px">Оставьте телефон, перезвоним в рабочее время. Образцы можно забрать в шоу-руме или получить вместе с заказом.</p>
+   <div class="row" style="margin-top:28px;gap:28px"><a href="tel:+79219712178" style="text-decoration:none;font-size:22px;font-weight:500">+7 921 971-21-78</a><a href="https://t.me/gibkir88" target="_blank" rel="noopener">Telegram</a></div>
+  </div>
+  <form id="ff" novalidate>
+   <div class="two">
+    <div class="f"><label for="fn">Имя</label><input id="fn" autocomplete="name" required><span class="err">Напишите, как к вам обращаться</span></div>
+    <div class="f"><label for="fp">Телефон</label><input id="fp" type="tel" autocomplete="tel" required placeholder="+7"><span class="err">Нужен телефон, чтобы перезвонить</span></div>
+   </div>
+   <div class="two">
+    <div class="f"><label for="fo">Что облицовываем</label><select id="fo"><option>Стену в квартире</option><option>Фасад дома</option><option>Ванную или кухню</option><option>Печь или камин</option><option>Другое</option></select></div>
+    <div class="f"><label for="fa">Площадь, м² (необязательно)</label><input id="fa" type="number" inputmode="decimal" min="0"></div>
+   </div>
+   <div class="f"><label class="chk"><input id="fc" type="checkbox" required> <span>Согласен на обработку персональных данных</span></label></div>
+   <button class="btn p" type="submit">Заказать образцы и расчет</button>
+   <div class="ok" style="margin-top:16px"><h3>Спасибо, заявка принята</h3><p class="mute" style="margin-top:6px">Это демо: данные никуда не отправлены.</p></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><b>Купи кирпич</b><p>Производство гибкого кирпича и камня в Санкт-Петербурге. Монтаж через мастеров-партнеров.</p></div>
+   <div><b>Покупателям</b><a href="#catalog">Каталог</a><a href="#calc">Калькулятор</a><a href="#montazh">Монтаж</a><a href="#dostavka">Цены и доставка</a></div>
+   <div><b>Компания</b><a href="#shourum">Шоу-рум и производство</a><a href="#partneram">Сотрудничество</a><a href="#kontakty">Контакты</a></div>
+   <div><b>Связаться</b><a href="tel:+79219712178">+7 921 971-21-78</a><a href="tel:+79211860382">+7 921 186-03-82</a><a href="mailto:kupikirpi@yandex.ru">kupikirpi@yandex.ru</a><span>Парголово, Тихоокеанская, 1 к1, пом. 5Н</span></div>
+  </div>
+  <div class="bt"><span>© 2026 Купи кирпич · ИП, реквизиты добавить</span><a href="#kontakty" style="display:inline">Политика обработки персональных данных</a></div>
+ </div>
+</footer>
+
+<dialog id="req" aria-labelledby="rqh">
+ <div class="in">
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <h2 id="rqh" style="font-size:32px">Образцы и расчет</h2>
+  <p class="mute" id="rqt" style="margin:12px 0 24px">Перезвоним в рабочее время, уточним цвет и площадь.</p>
+  <form id="rf" novalidate>
+   <div class="f"><label for="rn">Имя</label><input id="rn" autocomplete="name" required><span class="err">Напишите, как к вам обращаться</span></div>
+   <div class="f"><label for="rp">Телефон</label><input id="rp" type="tel" autocomplete="tel" required placeholder="+7"><span class="err">Нужен телефон, чтобы перезвонить</span></div>
+   <div class="f"><label for="rc">Комментарий</label><textarea id="rc" rows="2"></textarea></div>
+   <div class="f"><label class="chk"><input id="ra" type="checkbox" required> <span>Согласен на обработку персональных данных</span></label></div>
+   <button class="btn p" type="submit" style="width:100%">Отправить</button>
+   <div class="ok" style="margin-top:16px"><h3>Заявка принята</h3><p class="mute" style="margin-top:6px">Это демо: данные никуда не отправлены.</p></div>
+  </form>
+ </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MESH=0.54,STONE=0.48;
+
+/* pr: [вне сезона, в сезон]; 0 = по запросу */
+const P=[
+ {id:'molochnyj',n:'Молочный',img:'b-white',ph:'board',c:'Белый',tex:'Рельефная',fmt:['Поштучно','На сетке'],use:['Квартира','Фасад','Ванная и кухня','Печи и камины'],base:1,pr:[1500,0],art:'ГК-01',d:'Самый популярный цвет для квартир. Делаем на мраморной крошке, поэтому он дороже остальных.'},
+ {id:'bezhevyj',n:'Бежевый',img:'b-beige',ph:'board',c:'Бежевый',tex:'Рельефная',fmt:['Поштучно','На сетке'],use:['Квартира','Фасад','Ванная и кухня'],base:1,pr:[1200,2000],art:'ГК-02',d:'Теплый светлый цвет, его часто берут для фасада и цоколя.'},
+ {id:'seryj',n:'Серый',img:'b-grey',ph:'p-olive',c:'Серый',tex:'Рельефная',fmt:['Поштучно','На сетке'],use:['Фасад','Квартира'],base:1,pr:[1200,2000],art:'ГК-03',d:'Нейтральный серый с рельефом. На фасаде его выбирают чаще других.'},
+ {id:'krasnyj',n:'Красный',img:'b-red',ph:'p-red',c:'Красный',tex:'Шершавая, с песком',fmt:['Поштучно','На сетке'],use:['Квартира','Фасад','Печи и камины'],base:1,pr:[1200,2000],art:'ГК-04',d:'Классический цвет красного кирпича для лофта, фасада и печей.'},
+ {id:'korichnevyj',n:'Коричневый',img:'b-brown',ph:'p-brown',c:'Коричневый',tex:'Шершавая, с песком',fmt:['Поштучно','На сетке'],use:['Фасад','Печи и камины','Квартира'],base:1,pr:[1200,2000],art:'ГК-05',d:'Темный теплый цвет, хорошо смотрится со светлым швом.'},
+ {id:'grafit',n:'Графит',img:'b-graphite',ph:'p-graphite',c:'Черный',tex:'Рельефная',fmt:['Поштучно','На сетке'],use:['Квартира','Фасад','Ванная и кухня'],base:1,pr:[1200,2000],art:'ГК-06',d:'Почти черный кирпич с рельефом. Подходит для акцентной стены и фасада.'},
+ {id:'serobezhevyj',n:'Серо-бежевый',img:'b-greige',ph:'board',c:'Бежевый',tex:'Рельефная',fmt:['Поштучно','На сетке'],use:['Фасад','Квартира'],base:0,pr:[1200,2000],art:'ГК-07',d:'Спокойный оттенок между серым и бежевым.'},
+ {id:'peschanyj',n:'Песочный',img:'b-sand',ph:'p-sand',c:'Бежевый',tex:'Шершавая, с песком',fmt:['Поштучно','На сетке'],use:['Фасад','Квартира'],base:0,pr:[1200,2000],art:'ГК-08',d:'Теплый песочный цвет с мелким зерном.'},
+ {id:'terrakot',n:'Терракот',img:'b-terracotta',ph:'board',c:'Красный',tex:'Шершавая, с песком',fmt:['Поштучно','На сетке'],use:['Фасад','Квартира','Печи и камины'],base:0,pr:[1200,2000],art:'ГК-09',d:'Оранжево-красный оттенок обожженной глины.'},
+ {id:'obozhzhennyj',n:'Обожженный',img:'b-flash',ph:'board',c:'Красный',tex:'Шершавая, с песком',fmt:['Поштучно'],use:['Фасад','Печи и камины'],base:0,pr:[0,0],art:'ГК-10',d:'Двухцветный кирпич с темным переходом, как у старой кладки.'},
+ {id:'kamen-grafit',n:'Камень графит',img:'s-graphite',ph:'stone-panels',c:'Черный',tex:'Скол камня',fmt:['Скол'],use:['Квартира','Фасад','Ванная и кухня'],base:1,pr:[0,0],art:'ГКм-01',d:'Лист гибкого камня с фактурой природного скола.'},
+ {id:'kamen-seryj',n:'Камень серый',img:'s-grey',ph:'s-speckle',c:'Серый',tex:'Скол камня',fmt:['Скол'],use:['Фасад','Квартира'],base:1,pr:[0,0],art:'ГКм-02',d:'Светло-серый камень с разводами.'},
+ {id:'kamen-peschanyj',n:'Камень песочный',img:'s-sand',ph:'board2',c:'Бежевый',tex:'Скол камня',fmt:['Скол'],use:['Фасад','Квартира'],base:1,pr:[0,0],art:'ГКм-03',d:'Слоистая фактура песчаника.'},
+ {id:'kamen-svetlyj',n:'Камень светлый',img:'white-stone',ph:'s-sand',c:'Белый',tex:'Скол камня',fmt:['Скол'],use:['Квартира','Ванная и кухня'],base:0,pr:[0,0],art:'ГКм-04',d:'Светлый лист с рельефом скалы.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const isBrick=p=>p.fmt[0]!=='Скол';
+const pf=v=>v?v.toLocaleString('ru-RU')+' ₽':'по запросу';
+const JOINTS=[['Светлый','#dcd6cb'],['Серый','#8f8b84'],['Графит','#262825']];
+const FAQ=[
+ ['Выдерживает ли гибкий кирпич мороз?','Да, его клеят на фасады в Петербурге и области. У правообладателя технологии есть протокол испытаний на морозостойкость, число циклов добавим после проверки документа.'],
+ ['Можно ли клеить у печи или камина?','Можно, если поверхность нагревается не выше 90 °C. На топку и дымоход с более высокой температурой не клеят.'],
+ ['На какой клей клеить?','На плиточный клей, например Плитонит, или на пеноклей. Расход 3–5 кг на 1 м² в зависимости от ровности стены.'],
+ ['Как он держится на стене?','Кирпич тонкий и легкий, поэтому плиточного клея достаточно. Главное, чтобы основание было прочным и загрунтованным.'],
+ ['Почему цена зависит от сезона?','В сезон фасадных работ спрос выше, поэтому базовые цвета стоят от 2000 ₽ за м². Вне сезона те же цвета стоят 1200 ₽ за м².'],
+ ['Можно ли посмотреть материал до покупки?','Да. Приезжайте в шоу-рум в Парголово по будням с 10 до 18, предварительно позвонив. Образцы отдаем бесплатно.'],
+ ['Сколько ждать заказ?','Базовый цвет до 100 м² делаем за 5 дней. Цвет под заказ от 10 м² за 5–7 дней.']
+];
+
+/* wall */
+function wall(el,imgs,joint){
+ el.style.setProperty('--joint',joint);
+ el.querySelectorAll('.r').forEach(r=>r.remove());
+ const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const bw=Math.max(110,W/3.4),bh=bw*60/350,g=Math.max(4,bw*10/350);
+ let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const frag=document.createDocumentFragment();
+ for(let y=-bh*.4,i=0;y<H;y+=bh+g,i++){
+  const r=document.createElement('div');r.className='r';r.style.top=y+'px';r.style.gap=g+'px';
+  r.style.left=(i%2?-(bw/2):-(bw*.12))+'px';
+  const n=Math.ceil(W/(bw+g))+2;
+  r.innerHTML=Array.from({length:n},()=>`<i style="width:${bw}px;height:${bh}px;background-image:url(img/${imgs[Math.floor(rnd()*imgs.length)]}.jpg);background-position:${Math.round(rnd()*100)}% 50%;filter:brightness(${(0.92+rnd()*.14).toFixed(2)})"></i>`).join('');
+  frag.appendChild(r);
+ }
+ el.prepend(frag);
+}
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+function swatches(box,list,cur,on){
+ box.innerHTML=list.map(p=>`<button type="button" aria-pressed="${p.id===cur}" aria-label="${p.n}" title="${p.n}" data-id="${p.id}" style="background-image:url(img/${p.img}.jpg)"></button>`).join('');
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(b.dataset.id)};
+}
+function joints(box,cur,on){
+ box.innerHTML=JOINTS.map(([n,c],i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}"><span style="background:${c}"></span>${n}</button>`).join('');
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(+b.dataset.i)};
+}
+const bricks=P.filter(isBrick);
+const hs={c:'molochnyj',j:0};
+function drawHero(){const p=byId[hs.c];wall($('#hwall'),[p.img],JOINTS[hs.j][1]);$('#hname').textContent=p.n;$('#hart').textContent=p.art;$('#hpimg').setAttribute('href','img/'+p.img+'.jpg');$('#hgo').href='#item-'+p.id}
+swatches($('#hsw'),bricks,hs.c,id=>{hs.c=id;drawHero()});
+joints($('#hjs'),0,i=>{hs.j=i;drawHero()});
+
+/* cards */
+const prLine=p=>p.pr[0]?`<b>${pf(p.pr[0])}/м²</b><span class="meta">в сезон ${p.pr[1]?'от '+pf(p.pr[1]):'уточнить'}</span>`:`<b>Цена по запросу</b>`;
+const card=p=>`<a class="pc" href="#item-${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="Фактура: ${p.n}" loading="lazy"><img src="img/${p.ph}.jpg" alt="" loading="lazy"><span class="badge ${p.base?'':'o'}">${p.base?'5 дней':'Под заказ'}</span></div><div><div class="tt"><h3>${p.n}</h3><span class="meta mono">${p.art}</span></div><div class="meta">${isBrick(p)?'350 × 60 × 3 мм':'лист 980 × 490 мм'} · ${p.tex.toLowerCase()}</div></div><div class="pr">${prLine(p)}</div></a>`;
+$('#hgrid').innerHTML=P.filter(p=>p.base&&isBrick(p)).map(card).join('');
+$('#faq1').innerHTML=FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+/* catalog */
+const F={fmt:['Поштучно','На сетке','Скол'],c:['Белый','Бежевый','Серый','Красный','Коричневый','Черный'],use:['Квартира','Фасад','Ванная и кухня','Печи и камины'],base:['Базовый цвет','Под заказ']};
+const FN={fmt:'Формат',c:'Цвет',use:'Применение',base:'Срок'};
+$('#fform').innerHTML=Object.entries(F).map(([k,v])=>`<fieldset><legend>${FN[k]}</legend><div>${v.map((o,i)=>`<label><input type="checkbox" id="f-${k}-${i}" data-k="${k}" value="${o}"> ${o}</label>`).join('')}</div></fieldset>`).join('');
+function filt(){
+ const s={};$$('#fform input:checked').forEach(i=>(s[i.dataset.k]??=[]).push(i.value));
+ const list=P.filter(p=>(!s.fmt||s.fmt.some(f=>p.fmt.includes(f)))&&(!s.c||s.c.includes(p.c))&&(!s.use||s.use.some(u=>p.use.includes(u)))&&(!s.base||s.base.includes(p.base?'Базовый цвет':'Под заказ')));
+ $('#cgrid').innerHTML=list.map(card).join('');
+ $('#cempty').hidden=!!list.length;
+ $('#fcount').textContent='Найдено: '+list.length;
+ $('#fapply').textContent='Показать '+list.length;
+ $('#fchips').innerHTML=$$('#fform input:checked').map(i=>`<button type="button" data-f="${i.id}" aria-label="Убрать фильтр ${i.value}">${i.value} ✕</button>`).join('');
+}
+$('#fform').onchange=filt;
+$('#fchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.getElementById(b.dataset.f).checked=false;filt()};
+$('#creset').onclick=()=>{$$('#fform input').forEach(i=>i.checked=false);filt()};
+$('#fopen').onclick=()=>$('#flt').classList.add('open');
+$('#fclose').onclick=$('#fapply').onclick=()=>$('#flt').classList.remove('open');
+filt();
+
+/* product */
+const ps={j:0,fmt:'Поштучно',a:10};
+let pw=null;
+function item(id){
+ const p=byId[id];if(!p)return false;
+ const br=isBrick(p);
+ if(!p.fmt.includes(ps.fmt))ps.fmt=p.fmt[0];
+ const gal=[[p.ph,'Фото образца'],[p.img,'Фактура крупно']].concat(br?[['wall','Кирпич на стене'],['w-setka','Кирпич на сетке']]:[['bend-poster','Лист гнется']]);
+ const rel=P.filter(x=>x.id!==p.id&&isBrick(x)===br).slice(0,3);
+ $('#item').innerHTML=`
+ <div class="crumbs"><a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / ${p.n}</div>
+ <div class="pp">
+  <div class="gal">
+   <div class="main"><img id="gm" src="img/${gal[0][0]}.jpg" alt="${p.n}: ${gal[0][1].toLowerCase()}"></div>
+   <div class="th">${gal.map((g,i)=>`<button type="button" aria-pressed="${!i}" data-s="${g[0]}" aria-label="${g[1]}"><img src="img/${g[0]}.jpg" alt=""></button>`).join('')}</div>
+   ${br?`<div class="cfg light" style="margin-top:36px"><div class="wall" id="pwall" style="height:clamp(220px,26vw,340px)" role="img" aria-label="Кладка выбранного цвета"></div>
+    <div class="cbar"><div class="ctl"><div class="t">Примерить шов</div><div class="jt" id="pjs"></div></div></div>
+    <p class="cnote">Кладка собрана по фото образца. Точный оттенок покажет образец.</p></div>`:''}
+  </div>
+  <div class="buy">
+   <div class="lbl">${p.base?'Базовый цвет, 5 дней':'Под заказ от 10 м², 5–7 дней'}</div>
+   <h1 style="margin-top:18px">${br?'Гибкий кирпич':'Гибкий камень'} «${p.n}»</h1>
+   <p class="mute" style="margin-top:14px">${p.d}</p>
+   <div class="prices"><div><b>${pf(p.pr[0])}</b><span>за м², вне сезона</span></div><div><b>${p.pr[1]?'от '+pf(p.pr[1]):p.pr[0]?'уточнить':'по запросу'}</b><span>за м², в сезон</span></div></div>
+   <div class="small mute" style="margin-top:10px">Артикул <span class="mono">${p.art}</span> (демо) · от 100 м² скидка 10 %</div>
+   ${br?`<div class="box"><div class="small mute" style="margin-bottom:8px">Формат</div><div class="seg" id="pfmt">${p.fmt.map(f=>`<button type="button" aria-pressed="${f===ps.fmt}">${f}</button>`).join('')}</div></div>`:''}
+   <div class="box two"><div class="f" style="margin:0"><label for="pa2">Площадь, м²</label><input id="pa2" type="number" inputmode="decimal" min="0" value="${ps.a}"></div><div style="align-self:end;padding-bottom:10px"><b id="psum" style="font-size:22px;font-weight:500"></b><div class="small mute" id="pcnt"></div></div></div>
+   <div class="row" style="margin-top:24px"><button class="btn p" type="button" data-open="req" data-topic="Расчет: ${p.n}">Запросить расчет</button><button class="btn g na" type="button" data-open="req" data-topic="Образец: ${p.n}">Заказать образец</button></div>
+   <h3 style="margin:44px 0 10px">Характеристики</h3>
+   <table class="spec"><tbody>
+    ${br?`<tr><th>Размер кирпича</th><td class="mono">350 × 60 × 3 мм</td></tr><tr><th>Лист на сетке</th><td class="mono">900 × 600 мм, 0,54 м²</td></tr>`:`<tr><th>Размер листа</th><td class="mono">980 × 490 × 3 мм (0,48 м²)<br>320 × 490 × 3 мм (0,16 м²)</td></tr>`}
+    <tr><th>Фактура</th><td>${p.tex}</td></tr>
+    <tr><th>Состав</th><td>песок, жаростойкая глина, пигменты, полимерная дисперсия</td></tr>
+    <tr><th>Применение</th><td>${p.use.join(', ')}, колонны и арки</td></tr>
+    <tr><th>Нагрев</th><td>до 90 °C</td></tr>
+    <tr><th>Клей</th><td>плиточный или пеноклей, 3–5 кг/м²</td></tr>
+    <tr><th>Морозостойкость</th><td><span class="todo">из протокола</span></td></tr>
+    <tr><th>Документы</th><td><span class="todo">сканы добавить</span></td></tr>
+   </tbody></table>
+  </div>
+ </div>
+ <div style="padding-bottom:104px"><div class="sh"><div><div class="lbl">Еще</div><h2>Похожие цвета</h2></div><a class="btn g" href="#catalog">Весь каталог</a></div><div class="grid">${rel.map(card).join('')}</div></div>`;
+ $('.th').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('.th'),b);$('#gm').src='img/'+b.dataset.s+'.jpg'};
+ const sum=()=>{const a=parseFloat($('#pa2').value)||0;ps.a=a;$('#psum').textContent=p.pr[0]?rub(a*p.pr[0]*(a>=100?.9:1)):'по запросу';
+  const per=br?(ps.fmt==='На сетке'?Math.ceil(a/MESH)+' листов на сетке':'≈ '+Math.ceil(a*40)+' кирпичей'):Math.ceil(a/STONE)+' листов 980 × 490';$('#pcnt').textContent=a?per+(p.pr[0]?', вне сезона':''):''};
+ $('#pa2').oninput=sum;
+ pw=null;
+ if(br){
+  pw=()=>wall($('#pwall'),[p.img],JOINTS[ps.j][1]);
+  joints($('#pjs'),ps.j,i=>{ps.j=i;pw()});
+  requestAnimationFrame(pw);
+  $('#pfmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('#pfmt'),b);ps.fmt=b.textContent;sum()};
+ }
+ sum();
+ document.title=(br?'Гибкий кирпич ':'Гибкий камень ')+p.n+' · Купи кирпич';
+ return true;
+}
+
+/* calculator */
+const cs={fmt:'Поштучно',c:'bezhevyj',mode:0,s:0};
+function seg(box,opts,cur,on){box.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('');box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(b.textContent)}}
+function ccols(){
+ const list=P.filter(p=>cs.fmt==='Скол'?!isBrick(p):isBrick(p)&&p.fmt.includes(cs.fmt));
+ if(!list.find(p=>p.id===cs.c))cs.c=list[0].id;
+ $('#ccol').innerHTML=list.map(p=>`<button type="button" aria-pressed="${p.id===cs.c}" data-id="${p.id}"><i style="background-image:url(img/${p.img}.jpg)"></i>${p.n}</button>`).join('');
+}
+$('#ccol').onclick=e=>{const b=e.target.closest('button');if(!b)return;cs.c=b.dataset.id;press($('#ccol'),b);calc()};
+seg($('#cfmt'),['Поштучно','На сетке','Скол'],cs.fmt,v=>{cs.fmt=v;ccols();calc()});
+seg($('#cses'),['Вне сезона','В сезон'],'Вне сезона',v=>{cs.s=v==='В сезон'?1:0;calc()});
+seg($('#cmode'),['По размерам стены','Знаю площадь'],'По размерам стены',v=>{cs.mode=v==='Знаю площадь'?1:0;$('#cmA').hidden=!!cs.mode;$('#cmB').hidden=!cs.mode;calc()});
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const f1=x=>x.toFixed(1).replace('.',',');
+let last='';
+function calc(){
+ const p=byId[cs.c],price=p.pr[cs.s];
+ const area=cs.mode?num('#ca'):Math.max(0,num('#cw')*num('#ch')-num('#co'))*Math.max(1,Math.round(num('#cn'))||1);
+ const r=+$('#cr').value,need=area*(1+r),rows=[];
+ rows.push(['Площадь облицовки',f1(area)+' м²']);
+ rows.push(['С запасом '+Math.round(r*100)+' %',f1(need)+' м²']);
+ if(cs.fmt==='Поштучно')rows.push(['Кирпичей при шве 10 мм','≈ '+Math.ceil(need*40).toLocaleString('ru-RU')+' шт.']);
+ if(cs.fmt==='На сетке')rows.push(['Листов 900 × 600 мм',Math.ceil(need/MESH)+' шт.']);
+ if(cs.fmt==='Скол')rows.push(['Листов 980 × 490 мм','≈ '+Math.ceil(need/STONE)+' шт.']);
+ const mat=price?need*price:0,disc=need>=100?mat*.1:0,tot=mat-disc;
+ if(price)rows.push([p.n+', '+(cs.s?'в сезон ':'')+price+' ₽/м²',rub(mat)]);
+ if(disc)rows.push(['<span class="disc">Скидка 10 % от 100 м²</span>','<span class="disc">−'+rub(disc)+'</span>']);
+ if($('#cg').checked){const g1=Math.ceil(area*3),g2=Math.ceil(area*5),b1=Math.ceil(g1/25),b2=Math.ceil(g2/25);rows.push(['Плиточный клей',g1+'–'+g2+' кг · '+(b1===b2?b1:b1+'–'+b2)+' меш.'])}
+ const d=$('#cd').value;
+ rows.push(['Доставка',d==='pick'?'0 ₽':d==='far'?'отдельно':(tot>=50000?'бесплатно':'отдельно')]);
+ if($('#cm').checked)rows.push(['Монтаж мастером','от '+rub(area*1500)]);
+ $('#otb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ $('#ot').textContent=price?rub(tot):'По запросу';
+ const left=50000-tot;
+ $('#osub').textContent=!price?(p.pr[0]?'Сезонную цену уточнит менеджер':'Цену уточнит менеджер'):d==='spb'&&left>0?'До бесплатной доставки не хватает '+rub(left):d==='spb'?'Доставка по СПб и ЛО бесплатно':(p.base?'Изготовим за 5 дней':'Под заказ, 5–7 дней');
+ last=p.n+', '+cs.fmt.toLowerCase()+', '+f1(need)+' м²';
+}
+ccols();calc();
+$('#cf').oninput=calc;$('#cf').onchange=calc;
+$('#osend').onclick=()=>openReq('Расчет: '+last);
+
+/* forms */
+function bindForm(f){
+ f.addEventListener('submit',e=>{
+  e.preventDefault();let ok=true;
+  f.querySelectorAll('input[required]').forEach(i=>{const bad=i.type==='checkbox'?!i.checked:!i.value.trim()||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10);
+   if(i.type!=='checkbox')i.setAttribute('aria-invalid',bad);else i.closest('label').style.color=bad?'#E06048':'';if(bad&&ok){i.focus();ok=false}});
+  if(!ok)return;
+  f.querySelector('.ok').classList.add('show');
+  setTimeout(()=>f.reset(),400);
+ });
+ f.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')e.target.setAttribute('aria-invalid','false')});
+}
+['#rf','#ff','#pf','#kf'].forEach(s=>bindForm($(s)));
+const dlg=$('#req');
+function openReq(topic){$('#rf .ok').classList.remove('show');$('#rqt').textContent=topic?topic+'. Перезвоним в рабочее время.':'Перезвоним в рабочее время, уточним цвет и площадь.';$('#rc').value=topic||'';dlg.showModal()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openReq(o.dataset.topic);menu(false)}if(e.target.closest('[data-close]')||e.target===dlg)dlg.close()});
+
+/* menu */
+const bg=$('.burger');
+function menu(on){$('#mnav').classList.toggle('open',on);bg.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''}
+bg.onclick=()=>menu(bg.getAttribute('aria-expanded')!=='true');
+$('#mnav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);$('#flt').classList.remove('open')}});
+
+/* router */
+function route(){
+ const h=location.hash.slice(1)||'home';
+ let pg=h;
+ if(h.startsWith('item-'))pg=item(h.slice(5))?'item':'catalog';
+ if(!document.getElementById('p-'+pg))pg='home';
+ $$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+pg));
+ $$('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+pg||(pg==='item'&&a.getAttribute('href')==='#catalog')));
+ if(pg!=='item')document.title=document.getElementById('p-'+pg).dataset.title+' · Купи кирпич';
+ $('#final').hidden=['kontakty','partneram'].includes(pg);
+ window.scrollTo(0,0);
+ if(pg==='home')requestAnimationFrame(drawHero);
+}
+addEventListener('hashchange',route);
+route();
+let tmo,lw=innerWidth;
+const ro=new ResizeObserver(()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tmo);tmo=setTimeout(()=>{if($('#p-home').classList.contains('on'))drawHero();if(pw&&$('#p-item').classList.contains('on'))pw()},150)});
+ro.observe(document.documentElement);
+if(reduce)$$('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
