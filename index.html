@@ -280,7 +280,7 @@ input[aria-invalid=true]{border-color:#D9533B}
 .fg .seg button i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}
 .fmeta{display:flex;justify-content:space-between;align-items:center;min-height:56px}
 .lnk{border:0;background:none;color:var(--acc);font:500 14px Manrope,sans-serif;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
-#cgrid{min-height:70vh;align-content:start}
+#cgrid{min-height:50vh;align-content:start}
 @media(max-width:700px){.fg{grid-template-columns:minmax(0,1fr);gap:6px}}
 .cat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
 .flt{position:sticky;top:96px}
@@ -380,9 +380,17 @@ a.ctc:hover{border-color:var(--ink);transform:translateY(-2px)}
 .ctc b{font-size:19px;font-weight:500;letter-spacing:-.015em}
 .ctc a{text-decoration:none}
 .ctc .go{margin-top:auto;padding-top:14px;font-size:14px;color:var(--acc)}
-.ct2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.ct2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px}
 @media(max-width:1000px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}.ct2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.ct{grid-template-columns:minmax(0,1fr)}}
+.rq{margin-top:12px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.rq dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 32px;margin:14px 0 0}
+.rq dt{font-size:13px;color:var(--mute)}.rq dd{margin:2px 0 0;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
+.qc{background:var(--bg);padding:clamp(22px,2.6vw,36px);border:1px solid var(--line)}
+.qres{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.qres b{display:block;font-size:clamp(34px,3.4vw,48px);font-weight:300;letter-spacing:-.04em;line-height:1.05;margin:4px 0}
+.qc-strip{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);padding:clamp(22px,2.6vw,36px);background:var(--d);color:var(--on)}
+.qc-strip .mute{color:var(--onm);margin-top:6px}
 .legal{max-width:76ch;padding-bottom:clamp(64px,9vw,136px)}
 .legal h2{font-size:clamp(22px,2vw,28px);margin:40px 0 12px}
 .legal p,.legal li{color:var(--mute);margin-top:10px}
@@ -489,13 +497,25 @@ footer .hrs{margin-top:16px;color:var(--on)}
   </div>
  </section>
 
+ <section class="band" style="background:var(--bg2)" id="hq">
+  <div class="wrap split" style="align-items:start">
+   <div><h2>Сколько будет стоить</h2><p class="lead mute" style="margin-top:18px">Укажите площадь, материал и сезон. Подробный расчет с клеем, количеством листов и доставкой в полном калькуляторе.</p><a class="btn g" href="#calc" style="margin-top:28px">Подробный расчет</a></div>
+   <form class="qc" id="qf" onsubmit="return false">
+    <div class="f"><label for="qa">Площадь, м²</label><input id="qa" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+    <div class="f"><label>Материал</label><div class="seg" id="qm"></div></div>
+    <div class="f"><label>Когда нужен</label><div class="seg" id="qs"></div></div>
+    <div class="f"><label for="qw">Монтаж</label><select id="qw"><option value="0">Не нужен</option><option value="1800">Внутри помещения, от 1800 ₽/м²</option><option value="2200">Фасад, от 2200 ₽/м²</option></select></div>
+    <div class="qres"><div><span class="mute small">Материал с запасом 10%</span><b id="qt">0 ₽</b><span class="mute small" id="qn"></span></div><button class="btn p" type="button" id="qsend">Запросить расчет</button></div>
+   </form>
+  </div>
+ </section>
  <section class="dk band">
   <div class="wrap">
    <div class="sh"><div><h2>Скидка партнерам до&nbsp;20%</h2><p class="mute">Продаем напрямую с производства. Постоянным партнерам даем скидку, отсрочку платежа и ставим их заказы в работу первыми.</p></div><a class="btn p" href="#partneram">Условия для партнеров</a></div>
    <div class="who dkw">
     <div><h3>Монтажники</h3><p>Цена производителя, заказы без очереди и заявки на укладку от наших покупателей.</p></div>
     <div><h3>Строители</h3><p>Партия до 100 м² за 5 дней, оплата по счету, отсрочка для постоянных заказов.</p></div>
-    <div><h3>Дизайнеры</h3><p>Бесплатные образцы, цвет под проект и процент с заказа клиента.</p></div>
+    <div><h3>Дизайнеры</h3><p>10% с заказа клиента, которого вы привели. Бесплатные образцы и цвет под проект.</p></div>
     <div><h3>Магазины</h3><p>Оптовая цена, каталог 24 цветов и стенд с образцами для зала.</p></div>
    </div>
   </div>
@@ -589,12 +609,13 @@ footer .hrs{margin-top:16px;color:var(--on)}
   <div class="crumbs"><a href="#home">Главная</a> / Каталог</div>
   <h1>Каталог гибкого кирпича</h1>
   <p class="lead mute">Кирпич 350 × 60 × 3 мм поштучно и на сетке, гибкий камень листами. Базовые цвета делаем за 5 дней, остальные под заказ. Минимальный заказ 10 м².</p>
-  <div class="row" style="margin-top:24px"><a class="btn g" href="#palitra">Палитра из 24 цветов</a><a class="btn g" href="#dostavka">Цены</a></div>
+  <div class="row" style="margin-top:24px"><a class="btn p" href="#calc">Калькулятор</a><a class="btn g" href="#palitra">Палитра из 24 цветов</a><a class="btn g" href="#dostavka">Цены</a></div>
  </div>
  <div class="wrap" style="padding-bottom:112px">
   <div class="fbar" id="fbar" aria-label="Фильтры"></div>
   <div class="fmeta"><span id="fcount" class="mute small" aria-live="polite"></span><button class="lnk" type="button" id="creset" hidden>Сбросить фильтры</button></div>
   <div class="grid" id="cgrid"></div>
+  <div class="qc-strip"><div><h3>Сколько нужно кирпича и клея?</h3><p class="mute">Калькулятор посчитает количество с запасом, клей, доставку и монтаж.</p></div><a class="btn p" href="#calc">Открыть калькулятор</a></div>
   <div class="empty" id="cempty" hidden><h3>Ничего не нашлось</h3><p class="mute" style="margin:8px 0 18px">Такой цвет можем сделать под заказ от 10 м².</p><a class="btn g" href="#palitra">Палитра 24 цвета</a></div>
  </div>
 </section>
@@ -708,9 +729,9 @@ footer .hrs{margin-top:16px;color:var(--on)}
    <div class="ben">
     <div><b>Завод</b><h3>Цена производителя</h3><p>Покупаете у цеха, без дилерской наценки. Кирпич от 1800 ₽/м² с ноября по апрель.</p></div>
     <div><b>до 20%</b><h3>Партнерская скидка</h3><p>Размер зависит от объема и регулярности заказов. Шкалу пришлем вместе с прайсом. <span class="todo">шкала уточняется</span></p></div>
-    <div><b>Без очереди</b><h3>Приоритет в производстве</h3><p>Заказы партнеров ставим в работу первыми, в том числе в сезон с мая по октябрь.</p></div>
-    <div><b>5 дней</b><h3>Партия до 100 м²</h3><p>Столько занимает базовый цвет. Цвет из палитры под заказ делаем от 10 м² за 5–7 дней.</p></div>
+    <div><b>Без очереди</b><h3>Приоритет в производстве</h3><p>Заказы партнеров ставим в работу первыми, в том числе с мая по октябрь. Базовый цвет до 100 м² делаем за 5 дней.</p></div>
     <div><b>Отсрочка</b><h3>Оплата по счету</h3><p>Счет от ИП без НДС. Постоянным партнерам даем отсрочку платежа.</p></div>
+    <div><b>10%</b><h3>Дизайнерам с заказа</h3><p>Приведите клиента, и получите 10% от суммы его заказа.</p></div>
     <div><b>0 ₽</b><h3>Образцы и каталог</h3><p>Образцы для ваших клиентов, каталог 24 цветов и стенд для торгового зала.</p></div>
    </div>
   </div>
@@ -721,7 +742,7 @@ footer .hrs{margin-top:16px;color:var(--on)}
    <div class="who">
     <div><h3>Монтажники и отделочники</h3><p>Партнерская цена, материал без очереди в сезон, заявки на укладку от наших покупателей.</p></div>
     <div><h3>Строительные компании</h3><p>Заказ от 10 м², до 500 м² в месяц, оплата по счету и отсрочка. Доставка по СПб и ЛО бесплатно от 50000 ₽.</p></div>
-    <div><h3>Дизайнеры и архитекторы</h3><p>Образцы для проектов, любой цвет из палитры и процент с заказа клиента. <span class="todo">размер уточняется</span></p></div>
+    <div><h3>Дизайнеры и архитекторы</h3><p>10% с заказа клиента, которого вы привели. Образцы для проектов и любой цвет из палитры.</p></div>
     <div><h3>Магазины</h3><p>Оптовая цена, стенд с образцами и каталоги для зала.</p></div>
    </div>
    <div class="scroll" style="margin-top:clamp(40px,5vw,72px)"><table class="ptable">
@@ -854,7 +875,18 @@ footer .hrs{margin-top:16px;color:var(--on)}
    <div class="ct2">
     <div class="ctc"><small>Производство и шоу-рум</small><b>п. Парголово, ул. Тихоокеанская, д. 1, к. 1, пом. 5Н</b><span class="mute small">20 минут от метро «Проспект Просвещения», парковка у входа</span><a class="go" href="https://yandex.ru/maps/?text=%D0%9F%D0%B0%D1%80%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%2C%20%D0%A2%D0%B8%D1%85%D0%BE%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%201%20%D0%BA1" target="_blank" rel="noopener">Яндекс Карты →</a></div>
     <div class="ctc"><small>Режим работы</small><b>Пн–Пт 10:00–18:00</b><span class="mute small">Сб, Вс выходной. Визит в шоу-рум по записи</span></div>
-    <div class="ctc" id="rekvizity"><small>Реквизиты</small><b>ИП <span class="todo">ФИО</span></b><span class="mute small">ИНН <span class="todo">добавить</span><br>ОГРНИП <span class="todo">добавить</span><br>Р/с, банк, БИК <span class="todo">добавить</span></span></div>
+   </div>
+   <div class="rq" id="rekvizity">
+    <h3>Реквизиты</h3>
+    <dl>
+     <div><dt>Индивидуальный предприниматель</dt><dd style="font-family:inherit;font-size:16px">Филатова Надежда Николаевна</dd></div>
+     <div><dt>ОГРНИП</dt><dd>319784700121999 от 09.04.2019</dd></div>
+     <div><dt>ИНН</dt><dd>352524827200</dd></div>
+     <div><dt>Расчетный счет</dt><dd>40802810228720002079</dd></div>
+     <div><dt>Банк</dt><dd style="font-family:inherit;font-size:15px">Филиал «Центральный» Банка ВТБ (ПАО)</dd></div>
+     <div><dt>Корр. счет</dt><dd>30101810145250000411</dd></div>
+     <div><dt>БИК</dt><dd>044525411</dd></div>
+    </dl>
    </div>
    <div class="split" style="margin-top:clamp(48px,6vw,88px);align-items:start">
     <div><h2>Задать вопрос</h2><p class="lead mute" style="margin-top:18px">Про цвета, объемы, сроки или условия для партнеров. Ответим в рабочее время.</p></div>
@@ -875,7 +907,7 @@ footer .hrs{margin-top:16px;color:var(--on)}
 <section class="page" id="p-politika" data-title="Политика обработки персональных данных">
  <div class="wrap ph"><div class="crumbs"><a href="#home">Главная</a> / Политика обработки персональных данных</div><h1>Политика обработки персональных данных</h1><p class="lead mute"><span class="todo">черновик, проверить у юриста</span></p></div>
  <div class="wrap"><div class="legal">
-  <p>Политика описывает, как ИП <span class="todo">ФИО</span> (ИНН <span class="todo">добавить</span>), далее «Оператор», обрабатывает персональные данные посетителей сайта «Купи кирпич» в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+  <p>Политика описывает, как ИП Филатова Надежда Николаевна (ИНН 352524827200, ОГРНИП 319784700121999), далее «Оператор», обрабатывает персональные данные посетителей сайта «Купи кирпич» в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
   <h2>Какие данные мы получаем</h2><ul><li>имя;</li><li>номер телефона и адрес электронной почты;</li><li>текст сообщения и сведения о заказе, которые вы указали в форме;</li><li>технические данные: cookie, IP-адрес, сведения о браузере и действиях на сайте.</li></ul>
   <h2>Зачем</h2><ul><li>связаться с вами по заявке, рассчитать и выполнить заказ;</li><li>отправить прайс, образцы и условия сотрудничества;</li><li>улучшать работу сайта по обезличенной статистике.</li></ul>
   <h2>Основание и сроки</h2><p>Данные обрабатываются с вашего согласия, которое вы даете, отмечая пункт в форме. Храним их, пока это нужно для целей обработки, или до отзыва согласия.</p>
@@ -891,7 +923,7 @@ footer .hrs{margin-top:16px;color:var(--on)}
   <p>Соглашение регулирует использование сайта «Купи кирпич». Пользуясь сайтом, вы принимаете его условия.</p>
   <h2>Информация на сайте</h2><p>Цены, цвета и характеристики на сайте носят информационный характер и не являются публичной офертой. Точную стоимость, срок и условия поставки подтверждает менеджер. Оттенок материала на экране может отличаться от образца.</p>
   <h2>Заявки</h2><p>Отправляя форму, вы подтверждаете, что указали достоверные данные и согласны на их обработку по <a href="#politika">политике обработки персональных данных</a>.</p>
-  <h2>Материалы сайта</h2><p>Тексты, фотографии и оформление сайта принадлежат владельцу сайта. Копировать их можно только с письменного разрешения.</p>
+  <h2>Материалы сайта</h2><p>Сайт принадлежит ИП Филатова Надежда Николаевна (ИНН 352524827200). Тексты, фотографии и оформление сайта принадлежат владельцу сайта. Копировать их можно только с письменного разрешения.</p>
   <h2>Ответственность</h2><p>Мы стараемся поддерживать информацию актуальной, но не отвечаем за перерывы в работе сайта и за решения, принятые без консультации с менеджером.</p>
   <h2>Изменения</h2><p>Мы можем обновлять соглашение. Новая редакция действует с момента публикации на этой странице.</p>
  </div></div>
@@ -939,7 +971,7 @@ footer .hrs{margin-top:16px;color:var(--on)}
    <div><b>Компания</b><a href="#partneram">Партнерам</a><a href="#shourum">Производство и шоу-рум</a><a href="#kontakty">Контакты</a><a href="#kontakty" data-to="rekvizity">Реквизиты</a></div>
    <div><b>Связаться</b><a href="tel:+79219712178">+7 921 971-21-78</a><a href="tel:+79211860382">+7 921 186-03-82</a><a href="https://t.me/gibkir88" target="_blank" rel="noopener">Telegram @gibkir88</a><a href="https://vk.ru/club237170300" target="_blank" rel="noopener">ВКонтакте</a><a href="mailto:kupikirpi@yandex.ru">kupikirpi@yandex.ru</a><span>Парголово, Тихоокеанская, 1 к1, пом. 5Н</span></div>
   </div>
-  <div class="bt"><span>© 2026 Купи кирпич · ИП <span class="todo">ФИО</span>, ИНН <span class="todo">добавить</span>, ОГРНИП <span class="todo">добавить</span></span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="#politika" style="display:inline">Политика обработки данных</a><a href="#soglashenie" style="display:inline">Пользовательское соглашение</a><a href="#cookie" style="display:inline">Cookie</a></span></div>
+  <div class="bt"><span>© 2026 Купи кирпич · ИП Филатова Надежда Николаевна · ИНН 352524827200 · ОГРНИП 319784700121999</span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="#politika" style="display:inline">Политика обработки данных</a><a href="#soglashenie" style="display:inline">Пользовательское соглашение</a><a href="#cookie" style="display:inline">Cookie</a></span></div>
  </div>
 </footer>
 
@@ -1041,7 +1073,8 @@ joints($('#hjs'),0,i=>{hs.j=i;drawHero()});
 
 /* cards */
 const prLine=p=>p.pr[0]?`<b>${pf(p.pr[0])}/м²</b><span class="meta">май–октябрь от ${pf(p.pr[1])}</span>`:`<b>Цена по запросу</b>`;
-const card=p=>`<a class="pc" href="#item-${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="Фактура: ${p.n}" loading="lazy"><img src="img/${p.ph}.jpg" alt="" loading="lazy"><span class="badge ${p.base?'':'o'}">${p.base?'5 дней':'Под заказ'}</span></div><div><div class="tt"><h3>${p.n}</h3><span class="meta mono">${p.art}</span></div><div class="meta">${isBrick(p)?'350 × 60 × 3 мм':'лист 980 × 490 мм'} · ${p.tex.toLowerCase()}</div></div><div class="pr">${prLine(p)}</div></a>`;
+const cimg=p=>isBrick(p)?p.img.replace('b-','c-'):p.img;
+const card=p=>`<a class="pc" href="#item-${p.id}"><div class="im"><img src="img/${cimg(p)}.jpg" alt="Кладка: ${p.n}" loading="lazy"><img src="img/${p.ph}.jpg" alt="" loading="lazy"><span class="badge ${p.base?'':'o'}">${p.base?'5 дней':'Под заказ'}</span></div><div><div class="tt"><h3>${p.n}</h3><span class="meta mono">${p.art}</span></div><div class="meta">${isBrick(p)?'350 × 60 × 3 мм':'лист 980 × 490 мм'} · ${p.tex.toLowerCase()}</div></div><div class="pr">${prLine(p)}</div></a>`;
 $('#hgrid').innerHTML=P.filter(p=>p.base&&isBrick(p)).map(card).join('');
 $('#faq1').innerHTML=FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 const ld=(id,o)=>{let e=document.getElementById(id);if(!e){e=document.createElement('script');e.type='application/ld+json';e.id=id;document.head.appendChild(e)}e.textContent=JSON.stringify(o)};
@@ -1090,7 +1123,7 @@ function item(id){
  const p=byId[id];if(!p)return false;
  const br=isBrick(p);
  if(!p.fmt.includes(ps.fmt))ps.fmt=p.fmt[0];
- const gal=[[p.ph,'Фото образца'],[p.img,'Фактура крупно']].concat(br?[['wall','Кирпич на стене'],['w-setka','Кирпич на сетке']]:[['bend-poster','Лист гнется']]);
+ const gal=[[cimg(p),'Кладка'],[p.ph,'Фото образца']].concat(br?[['wall','Кирпич на стене'],['w-setka','Кирпич на сетке']]:[['bend-poster','Лист гнется']]);
  const rel=P.filter(x=>x.id!==p.id&&isBrick(x)===br).slice(0,3);
  $('#item').innerHTML=`
  <div class="crumbs"><a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / ${p.n}</div>
@@ -1185,6 +1218,14 @@ function calc(){
 ccols();calc();
 $('#cf').oninput=calc;$('#cf').onchange=calc;
 $('#osend').onclick=()=>openReq('Расчет: '+last);
+const qs={m:'Кирпич',s:cs.s};
+seg($('#qm'),['Кирпич','Камень'],'Кирпич',v=>{qs.m=v;qcalc()});
+seg($('#qs'),['Ноябрь–апрель','Май–октябрь'],qs.s?'Май–октябрь':'Ноябрь–апрель',v=>{qs.s=v==='Май–октябрь'?1:0;qcalc()});
+function qcalc(){const a=num('#qa'),need=a*1.1,pr=qs.m==='Кирпич'?[1800,2000]:[1800,2500],price=pr[qs.s],mat=need*price*(need>=100?.9:1),mv=+$('#qw').value;
+ $('#qt').textContent=(qs.s?'от ':'')+rub(mat);
+ $('#qn').textContent=a&&a<10?'Минимальный заказ 10 м²':(f1(need)+' м² по '+price+' ₽'+(need>=100?', скидка 10%':'')+(mv?' · монтаж от '+rub(a*mv):''))}
+$('#qf').oninput=qcalc;$('#qf').onchange=qcalc;qcalc();
+$('#qsend').onclick=()=>openReq('Расчет: '+qs.m.toLowerCase()+', '+num('#qa')+' м²');
 
 /* forms */
 function bindForm(f){
