@@ -501,7 +501,7 @@ footer .hrs{margin-top:16px;color:var(--on)}
   <div class="wrap split" style="align-items:start">
    <div><h2>Сколько будет стоить</h2><p class="lead mute" style="margin-top:18px">Укажите площадь, материал и сезон. Подробный расчет с клеем, количеством листов и доставкой в полном калькуляторе.</p><a class="btn g" href="#calc" style="margin-top:28px">Подробный расчет</a></div>
    <form class="qc" id="qf" onsubmit="return false">
-    <div class="f"><label for="qa">Площадь, м²</label><input id="qa" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+    <div class="f"><label for="qa">Площадь, м²</label><input id="qa" type="number" inputmode="decimal" min="10" step="1" value="10"></div>
     <div class="f"><label>Материал</label><div class="seg" id="qm"></div></div>
     <div class="f"><label>Когда нужен</label><div class="seg" id="qs"></div></div>
     <div class="f"><label for="qw">Монтаж</label><select id="qw"><option value="0">Не нужен</option><option value="1800">Внутри помещения, от 1800 ₽/м²</option><option value="2200">Фасад, от 2200 ₽/м²</option></select></div>
@@ -657,12 +657,12 @@ footer .hrs{margin-top:16px;color:var(--on)}
    <div class="f"><label>Когда нужен материал</label><div class="seg" id="cses"></div></div>
    <div class="f"><label>Площадь</label><div class="seg" id="cmode"></div></div>
    <div id="cmA" class="two">
-    <div class="f"><label for="cw">Ширина стены, м</label><input id="cw" type="number" inputmode="decimal" min="0" step="0.1" value="4.2"></div>
-    <div class="f"><label for="ch">Высота стены, м</label><input id="ch" type="number" inputmode="decimal" min="0" step="0.1" value="2.7"></div>
-    <div class="f"><label for="co">Окна и двери, м²</label><input id="co" type="number" inputmode="decimal" min="0" step="0.1" value="1.8"></div>
+    <div class="f"><label for="cw">Ширина стены, м</label><input id="cw" type="number" inputmode="decimal" min="0" step="0.1" value="4"></div>
+    <div class="f"><label for="ch">Высота стены, м</label><input id="ch" type="number" inputmode="decimal" min="0" step="0.1" value="2.5"></div>
+    <div class="f"><label for="co">Окна и двери, м²</label><input id="co" type="number" inputmode="decimal" min="0" step="0.1" value="0"></div>
     <div class="f"><label for="cn">Таких стен</label><input id="cn" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
    </div>
-   <div id="cmB" class="f" hidden><label for="ca">Площадь облицовки, м²</label><input id="ca" type="number" inputmode="decimal" min="0" step="0.5" value="25"></div>
+   <div id="cmB" class="f" hidden><label for="ca">Площадь облицовки, м²</label><input id="ca" type="number" inputmode="decimal" min="10" step="0.5" value="10"></div>
    <div class="two">
     <div class="f"><label for="cr">Запас на подрезку</label><select id="cr"><option value="0.05">5%, прямая стена</option><option value="0.1" selected>10%, углы и проемы</option><option value="0.15">15%, колонны и арки</option></select></div>
     <div class="f"><label for="cd">Получение</label><select id="cd"><option value="pick">Самовывоз из Парголово</option><option value="spb" selected>Доставка по СПб и ЛО до 20 км</option><option value="far">Дальше 20 км от СПб</option></select></div>
@@ -1142,7 +1142,7 @@ function item(id){
    <div class="prices"><div><b>${pf(p.pr[0])}</b><span>за м², ноябрь–апрель</span></div><div><b>${p.pr[1]?'от '+pf(p.pr[1]):'по запросу'}</b><span>за м², май–октябрь</span></div></div>
    <div class="small mute" style="margin-top:10px">Артикул <span class="mono">${p.art}</span> (демо) · от 100 м² скидка 10%, партнерам до 20%</div>
    ${br?`<div class="box"><div class="small mute" style="margin-bottom:8px">Формат</div><div class="seg" id="pfmt">${p.fmt.map(f=>`<button type="button" aria-pressed="${f===ps.fmt}">${f}</button>`).join('')}</div></div>`:''}
-   <div class="box two"><div class="f" style="margin:0"><label for="pa2">Площадь, м²</label><input id="pa2" type="number" inputmode="decimal" min="0" value="${ps.a}"></div><div style="align-self:end;padding-bottom:10px"><b id="psum" style="font-size:22px;font-weight:500"></b><div class="small mute" id="pcnt"></div></div></div>
+   <div class="box two"><div class="f" style="margin:0"><label for="pa2">Площадь, м²</label><input id="pa2" type="number" inputmode="decimal" min="10" value="${ps.a}"></div><div style="align-self:end;padding-bottom:10px"><b id="psum" style="font-size:22px;font-weight:500"></b><div class="small mute" id="pcnt"></div></div></div>
    <div class="row" style="margin-top:24px"><button class="btn p" type="button" data-open="req" data-topic="Расчет: ${p.n}">Запросить расчет</button><button class="btn g na" type="button" data-open="req" data-topic="Образец: ${p.n}">Заказать образец</button></div>
    <h3 style="margin:44px 0 10px">Характеристики</h3>
    <table class="spec"><tbody>
