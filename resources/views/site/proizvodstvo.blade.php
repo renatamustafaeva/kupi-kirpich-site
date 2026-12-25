@@ -22,7 +22,7 @@
    </div>
    <div class="tf lt" style="margin-top:56px">
     <div><b>500<small>м²</small></b><span>в месяц</span></div>
-    <div><b>5<small>дней</small></b><span>50 м² ходового цвета</span></div>
+    <div><b>5<small>дней</small></b><span>до 100 м² ходового цвета</span></div>
     <div><b>5–7<small>дней</small></b><span>цвет под заказ от 10 м²</span></div>
     <div><b>13<small>цветов</small></b><span>на стенде образцов</span></div>
    </div>

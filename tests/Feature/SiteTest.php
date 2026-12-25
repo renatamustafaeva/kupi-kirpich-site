@@ -68,3 +68,11 @@ it('меняет цену товара и статус заявки из адм�
     Livewire::test(ManageLeads::class)->callTableAction('edit', Lead::sole(), ['status' => 'work'])->assertHasNoTableActionErrors();
     expect(Lead::sole()->status)->toBe('work');
 });
+
+it('закрыт от индексации везде, кроме боевого сайта', function () {
+    foreach (['/', '/catalog', '/admin/login'] as $path) {
+        $this->get($path)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+    app()->detectEnvironment(fn () => 'production');
+    $this->get('/')->assertHeaderMissing('X-Robots-Tag')->assertDontSee('noindex');
+});
