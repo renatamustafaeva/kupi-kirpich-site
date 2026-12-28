@@ -85,3 +85,11 @@ it('не склеивает слова соседних элементов, ко
         ->and(Content::spaced('<p>м<sup>2</sup> <b>Сев</b>Брик, <a>тут</a>.</p>'))->toBe('<p>м<sup>2</sup> <b>Сев</b>Брик, <a>тут</a>.</p>');
     $this->get('/')->assertDontSee('Каталог</a><a', false);
 });
+
+it('не показывает рабочих пометок', function () {
+    $paths = [...Page::pluck('path'), 'catalog/grafit', 'catalog/kamen-grafit'];
+    foreach ($paths as $path) {
+        $this->get($path)->assertDontSee('todo')->assertDontSee('черновик')->assertDontSee('уточняется')->assertDontSee('сверить')->assertDontSee('после проверки документа');
+    }
+    $this->get('/soglashenie')->assertSee('Редакция от 28.12.2026');
+});
