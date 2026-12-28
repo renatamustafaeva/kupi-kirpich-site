@@ -45,7 +45,7 @@
 @if ($content->edit)
 <script src="/js/editor.js?v={{ filemtime(public_path('js/editor.js')) }}"></script>
 @elseif (auth()->user()?->is_admin)
-<a href="?edit=1" style="position:fixed;right:16px;bottom:16px;z-index:60;padding:12px 18px;background:#B0502F;color:#fff;text-decoration:none">Редактировать страницу</a>
+<a href="?edit=1" style="position:fixed;left:16px;bottom:16px;z-index:60;padding:12px 18px;background:#B0502F;color:#fff;text-decoration:none">Редактировать страницу</a>
 @endif
 <script src="/js/site.js?v={{ filemtime(public_path('js/site.js')) }}"></script>
 </body>
