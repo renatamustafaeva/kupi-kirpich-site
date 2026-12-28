@@ -5,6 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property list<string> $formats
+ * @property list<string> $uses
+ * @property list<string>|null $gallery
+ */
 class Product extends Model
 {
     public const FORMATS = ['Скол' => 'Скол (камень)', 'На сетке' => 'На сетке', 'Поштучно' => 'Поштучно'];
@@ -17,7 +22,7 @@ class Product extends Model
 
     protected function casts(): array
     {
-        return ['is_stone' => 'boolean', 'is_base' => 'boolean', 'is_active' => 'boolean', 'formats' => 'array', 'uses' => 'array'];
+        return ['is_stone' => 'boolean', 'is_base' => 'boolean', 'is_active' => 'boolean', 'in_hero' => 'boolean', 'formats' => 'array', 'uses' => 'array', 'gallery' => 'array'];
     }
 
     /** @param Builder<self> $query */
@@ -31,10 +36,16 @@ class Product extends Model
         return ($this->is_stone ? 'Гибкий камень' : 'Гибкий кирпич')." «{$this->name}»";
     }
 
-    /** Кладка из нескольких кирпичей; у камня сам лист. */
-    public function cover(): string
+    /** Главное фото: кладка из нескольких кирпичей, у камня сам лист. */
+    public function mainPhoto(): string
     {
-        return $this->is_stone ? $this->image : preg_replace('/^b-/', 'c-', $this->image);
+        return $this->getAttribute('cover') ?: $this->image;
+    }
+
+    /** @return list<string> Галерея в карточке товара, пути от public. */
+    public function photos(): array
+    {
+        return array_values(array_unique([$this->mainPhoto(), $this->photo, ...($this->gallery ?? [])]));
     }
 
     /**
@@ -44,7 +55,7 @@ class Product extends Model
      */
     public function forJs(): array
     {
-        return ['id' => $this->slug, 'n' => $this->name, 'img' => $this->image, 'fmt' => $this->formats, 'stone' => $this->is_stone, 'base' => $this->is_base, 'pr' => [$this->price_low, $this->price_high], 'art' => $this->sku];
+        return ['id' => $this->slug, 'n' => $this->name, 'img' => '/'.$this->image, 'hero' => $this->in_hero, 'fmt' => $this->formats, 'stone' => $this->is_stone, 'base' => $this->is_base, 'pr' => [$this->price_low, $this->price_high], 'art' => $this->sku];
     }
 
     public static function rub(?int $price): string

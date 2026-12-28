@@ -1,22 +1,19 @@
-@extends('layouts.site')
-
-@section('content')
 <section class="dk hero">
   <div class="wrap hgrid">
    <div>
     <h1>Гибкий камень и кирпич <span>от производителя</span></h1>
-    <p class="lead">Делаем гибкий камень и кирпич в Санкт-Петербурге. Продаем от 10 м² монтажникам, строителям, дизайнерам и магазинам. Частные заказы рассматриваем по заявке.</p>
+    <p class="lead">Делаем гибкий камень и кирпич в Санкт-Петербурге. Продаем от [min_order] м² монтажникам, строителям, дизайнерам и магазинам. Частные заказы рассматриваем по заявке.</p>
     <div class="row"><a class="btn p" href="/partneram">Стать партнером</a><a class="btn g" href="/catalog">Каталог и цены</a></div>
     <div class="kpi">
-     <div><b>1800 ₽</b><span>за м², ноябрь–апрель</span></div>
-     <div><b>от 10 м²</b><span>минимальный заказ</span></div>
-     <div><b>до 20%</b><span>скидка партнерам</span></div>
+     <div><b>[price_min] ₽</b><span>за м², ноябрь–апрель</span></div>
+     <div><b>от [min_order] м²</b><span>минимальный заказ</span></div>
+     <div><b>до [partner_discount]%</b><span>скидка партнерам</span></div>
     </div>
    </div>
    <div class="cfg">
     <div class="wall" id="hwall" role="img" aria-label="Фрагмент стены из выбранного гибкого камня или кирпича">
      <div class="spec-card">
-      <div class="nm"><b id="hname">Камень графит</b><span class="mono" style="color:var(--onm)" id="hart">ГКм-01</span></div>
+      <div class="nm"><b id="hname"></b><span class="mono" style="color:var(--onm)" id="hart"></span></div>
       <svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Чертеж с размерами в миллиметрах">
        <defs><pattern id="hpat" patternUnits="userSpaceOnUse" x="22" y="18" width="236" height="118"><image class="hpimg" href="/img/s-graphite.jpg" width="236" height="118" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
        <g id="hstone"><rect x="80" y="18" width="140" height="70" fill="url(#hpat)" stroke="rgba(255,255,255,.45)"/><rect x="238" y="18" width="3" height="70" fill="#EEEBE4" stroke="none"/>
@@ -42,7 +39,7 @@
    <div class="tf">
     <div><b>3<small>мм</small></b><span>толщина камня и кирпича</span></div>
     <div><b>90<small>°C</small></b><span>нагрев у печи и камина</span></div>
-    <div><b>1–3<small>кг</small></b><span>плиточного клея на 1 м²</span></div>
+    <div><b>[glue_min]–[glue_max]<small>кг</small></b><span>плиточного клея на 1 м²</span></div>
     <div><b>500<small>м²</small></b><span>в месяц производим сейчас</span></div>
    </div>
    <div class="split" style="margin-top:clamp(56px,8vw,112px)">
@@ -65,17 +62,17 @@
     <div><h2>Гибкий камень</h2><p class="mute">Большие листы с фактурой природного камня. Закрывают стену почти без швов.</p></div>
     <div class="row"><a class="btn g" href="/catalog?format=Скол">Весь камень</a></div>
    </div>
-   <div class="grid g4">@foreach ($products->where('is_stone', true) as $p)@include('site.partials.card')@endforeach</div>
+   <div class="grid g4">[w:stone]</div>
   </div>
  </section>
 
  <section class="band" style="background:var(--bg2)">
   <div class="wrap">
    <div class="sh">
-    <div><h2>Гибкий кирпич: шесть базовых цветов за 5 дней</h2><p class="mute">Любой из 24 цветов палитры сделаем под заказ от 10 м² за 5–7 дней.</p></div>
+    <div><h2>Гибкий кирпич: шесть базовых цветов за [days] дней</h2><p class="mute">Любой из 24 цветов палитры сделаем под заказ от [min_order] м² за [days_order] дней.</p></div>
     <div class="row"><a class="btn g" href="/palitra">Палитра 24 цвета</a><a class="btn g" href="/catalog">Весь каталог</a></div>
    </div>
-   <div class="grid" id="hgrid">@foreach ($products->where('is_stone', false)->where('is_base', true) as $p)@include('site.partials.card')@endforeach</div>
+   <div class="grid" id="hgrid">[w:brick]</div>
   </div>
  </section>
 
@@ -83,20 +80,20 @@
   <div class="wrap split" style="align-items:start">
    <div><h2>Сколько будет стоить</h2><p class="lead mute" style="margin-top:18px">Укажите площадь, материал и сезон. Подробный расчет с клеем, количеством листов и доставкой в полном калькуляторе.</p><a class="btn g" href="/kalkulyator" style="margin-top:28px">Подробный расчет</a></div>
    <form class="qc" id="qf" onsubmit="return false">
-    <div class="f"><label for="qa">Площадь, м²</label><input id="qa" type="number" inputmode="decimal" min="10" step="1" value="10"></div>
+    <div class="f"><label for="qa">Площадь, м²</label><input id="qa" type="number" inputmode="decimal" min="[min_order]" step="1" value="10"></div>
     <div class="f"><label>Материал</label><div class="seg" id="qm"></div></div>
     <div class="f"><label>Когда нужен</label><div class="seg" id="qs"></div></div>
-    <div class="f"><label for="qw">Монтаж</label><select id="qw"><option value="0">Не нужен</option><option value="2000">Внутри помещения, от 2000 ₽/м²</option><option value="3000">Фасад, от 3000 ₽/м²</option></select></div>
+    <div class="f"><label for="qw">Монтаж</label><select id="qw"><option value="0">Не нужен</option><option value="[install_in]">Внутри помещения, от [install_in] ₽/м²</option><option value="[install_out]">Фасад, от [install_out] ₽/м²</option></select></div>
     <div class="qres"><div><span class="mute small">Материал с запасом 10%</span><b id="qt">0 ₽</b><span class="mute small" id="qn"></span></div><button class="btn p" type="button" id="qsend">Запросить расчет</button></div>
    </form>
   </div>
  </section>
  <section class="dk band">
   <div class="wrap">
-   <div class="sh"><div><h2>Скидка партнерам до&nbsp;20%</h2><p class="mute">Продаем напрямую с производства. Постоянным партнерам даем скидку, отсрочку платежа и ставим их заказы в работу первыми.</p></div><a class="btn p" href="/partneram">Условия для партнеров</a></div>
+   <div class="sh"><div><h2>Скидка партнерам до&nbsp;[partner_discount]%</h2><p class="mute">Продаем напрямую с производства. Постоянным партнерам даем скидку, отсрочку платежа и ставим их заказы в работу первыми.</p></div><a class="btn p" href="/partneram">Условия для партнеров</a></div>
    <div class="who dkw">
     <div><h3>Монтажники</h3><p>Цена производителя, заказы без очереди и заявки на укладку от наших покупателей.</p></div>
-    <div><h3>Строители</h3><p>Партия до 100 м² за 5 дней, оплата по счету, отсрочка для постоянных заказов.</p></div>
+    <div><h3>Строители</h3><p>Партия до 100 м² за [days] дней, оплата по счету, отсрочка для постоянных заказов.</p></div>
     <div><h3>Дизайнеры</h3><p>10% с заказа клиента, которого вы привели. Бесплатные образцы и цвет под проект.</p></div>
     <div><h3>Магазины</h3><p>Оптовая цена, каталог 24 цветов и стенд с образцами для зала.</p></div>
    </div>
@@ -109,17 +106,17 @@
     <article>
      <svg viewBox="0 0 280 120" aria-hidden="true" fill="none" stroke="currentColor"><path d="M30 24h160v80H30z" fill="currentColor" fill-opacity=".08"/><path d="M42 44c30-8 50 10 90 2s40 14 50 10M40 74c40-10 60 6 100-4s34 10 44 6" opacity=".4"/><path d="M206 24h54v80h-54z" fill="currentColor" fill-opacity=".08"/><g fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11"><text x="110" y="16" text-anchor="middle">980 × 490</text><text x="233" y="16" text-anchor="middle">320 × 490</text></g></svg>
      <h3>Гибкий камень, скол</h3><p>Большие листы с фактурой природного камня. Закрывают стену почти без швов.</p>
-     <dl><dt>Листы</dt><dd>980 × 490 / 320 × 490</dd><dt>Площадь</dt><dd>0,48 / 0,16 м²</dd><dt>Ноябрь–апрель</dt><dd>1800 ₽/м²</dd><dt>Май–октябрь</dt><dd>от 2500 ₽/м²</dd></dl>
+     <dl><dt>Листы</dt><dd>980 × 490 / 320 × 490</dd><dt>Площадь</dt><dd>0,48 / 0,16 м²</dd><dt>Ноябрь–апрель</dt><dd>[stone_low] ₽/м²</dd><dt>Май–октябрь</dt><dd>от [stone_high] ₽/м²</dd></dl>
     </article>
     <article>
      <svg viewBox="0 0 280 120" aria-hidden="true" fill="none" stroke="currentColor"><rect x="20" y="6" width="240" height="94" stroke-dasharray="3 3" opacity=".5"/><g fill="currentColor" fill-opacity=".1" stroke="none"><rect x="24" y="12" width="100" height="16"/><rect x="128" y="12" width="100" height="16"/><rect x="232" y="12" width="24" height="16"/><rect x="24" y="32" width="48" height="16"/><rect x="76" y="32" width="100" height="16"/><rect x="180" y="32" width="76" height="16"/><rect x="24" y="52" width="100" height="16"/><rect x="128" y="52" width="100" height="16"/><rect x="232" y="52" width="24" height="16"/><rect x="24" y="72" width="48" height="16"/><rect x="76" y="72" width="100" height="16"/><rect x="180" y="72" width="76" height="16"/></g><g fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11"><text x="140" y="116" text-anchor="middle">900 × 600 мм</text></g></svg>
      <h3>Кирпич на сетке</h3><p>Кирпичи уже разложены на армирующей сетке с ровным швом. Большую площадь клеить быстрее.</p>
-     <dl><dt>Лист</dt><dd>900 × 600 мм</dd><dt>Площадь</dt><dd>0,54 м²</dd><dt>Ноябрь–апрель</dt><dd>1800 ₽/м²</dd><dt>Май–октябрь</dt><dd>от 2000 ₽/м²</dd></dl>
+     <dl><dt>Лист</dt><dd>900 × 600 мм</dd><dt>Площадь</dt><dd>0,54 м²</dd><dt>Ноябрь–апрель</dt><dd>[brick_low] ₽/м²</dd><dt>Май–октябрь</dt><dd>от [brick_high] ₽/м²</dd></dl>
     </article>
     <article>
      <svg viewBox="0 0 280 120" aria-hidden="true" fill="none" stroke="currentColor"><rect x="20" y="40" width="240" height="41" fill="currentColor" fill-opacity=".08"/><g opacity=".5"><path d="M20 30V20M260 30V20M20 25h240M8 40h6M8 81h6M11 40v41"/></g><g fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" font-size="11"><text x="140" y="16" text-anchor="middle">350 мм</text><text transform="translate(4 64) rotate(-90)" text-anchor="middle">60</text></g></svg>
      <h3>Кирпич поштучно</h3><p>Для стен с углами, нишами и колоннами. Ряды выкладываете сами, шов любой ширины.</p>
-     <dl><dt>Размер</dt><dd>350 × 60 × 3 мм</dd><dt>На 1 м²</dt><dd>≈ 40 шт.</dd><dt>Ноябрь–апрель</dt><dd>1800 ₽/м²</dd><dt>Май–октябрь</dt><dd>от 2000 ₽/м²</dd></dl>
+     <dl><dt>Размер</dt><dd>350 × 60 × 3 мм</dd><dt>На 1 м²</dt><dd>≈ 40 шт.</dd><dt>Ноябрь–апрель</dt><dd>[brick_low] ₽/м²</dd><dt>Май–октябрь</dt><dd>от [brick_high] ₽/м²</dd></dl>
     </article>
    </div>
   </div>
@@ -141,7 +138,7 @@
 
  <section class="dk band">
   <div class="wrap">
-   <div class="sh"><div><h2>Четыре шага до готовой стены</h2><p class="mute">Подойдет обычный плиточный клей. Монтаж можем организовать: внутри помещения от 2000 ₽/м², на фасаде от 3000 ₽/м², цена не зависит от сезона.</p></div><a class="btn g" href="/montazh">Монтаж и инструкция</a></div>
+   <div class="sh"><div><h2>Четыре шага до готовой стены</h2><p class="mute">Подойдет обычный плиточный клей. Монтаж можем организовать: внутри помещения от [install_in] ₽/м², на фасаде от [install_out] ₽/м², цена не зависит от сезона.</p></div><a class="btn g" href="/montazh">Монтаж и инструкция</a></div>
    <ol class="steps">
     <li><h3>Основание</h3><p>Ровная, сухая, прочная стена. Грунтовка.</p></li>
     <li><h3>Клей</h3><p>Плиточный клей, пеноклей или клеевая мастика. Нанесите на стену и выровняйте гребенчатым шпателем 3–6 мм.</p></li>
@@ -172,14 +169,27 @@
  <section class="band" style="padding-bottom:0">
   <div class="wrap">
    <div class="sh"><div><h2>Сертифицированный материал</h2><p class="mute">Гибкий камень и кирпич выпускаются по ТУ 22.23.19-001-0188509402-2021 правообладателя технологии. Сертификаты действуют до 8 июня 2029 года.</p></div><a class="btn g" href="/proizvodstvo">Подробнее</a></div>
-   @include('site.partials.docs')
+   <div class="docs">
+<div class="doc"><button type="button" data-doc aria-label="Открыть: Сертификат пожарной безопасности"><img src="/img/doc-fire.jpg" alt="Сертификат пожарной безопасности" loading="lazy"></button><div><h3>Сертификат пожарной безопасности</h3><span class="mono">РОСС RU.33199.04ЗАЩ0.ОС.002.01455</span><p>Национальная система подтверждения соответствия в области пожарной безопасности</p><div class="cls"><span>Г1</span><span>В1</span><span>Д1</span><span>Т1</span><span>РП1</span></div></div></div>
+<div class="doc"><button type="button" data-doc aria-label="Открыть: Сертификат соответствия"><img src="/img/doc-sert.jpg" alt="Сертификат соответствия" loading="lazy"></button><div><h3>Сертификат соответствия</h3><span class="mono">РОСС RU.33199.04ЗАЩ0.ОС.002.Н01031</span><p>Гибкий кирпич, камень, травертин и другие гибкие фасадные материалы соответствуют ТУ 22.23.19-001-0188509402-2021</p><div class="cls"><span>до 08.06.2029</span></div></div></div>
+</div>
   </div>
  </section>
 
  <section class="band">
   <div class="wrap cols2">
    <div><h2>Что спрашивают чаще всего</h2></div>
-   <div class="faq">@foreach (config('site.faq') as $q => $a)<details @if ($loop->first) open @endif><summary>{{ $q }}</summary><p>{{ $a }}</p></details>@endforeach</div>
+   <div class="faq"><details open><summary>Сколько стоит гибкий камень и кирпич?</summary><p>С ноября по апрель камень и кирпич стоят [price_min] ₽ за м². С мая по октябрь камень от [stone_high] ₽ за м², кирпич от [brick_high] ₽ за м². От [discount_from] м² скидка [discount]%, партнерам до [partner_discount]%.</p></details>
+<details><summary>Какой минимальный заказ?</summary><p>[min_order] м². Мы производство и работаем в основном с монтажниками, строителями, дизайнерами и магазинами. Частный заказ меньшего объема рассмотрим по заявке.</p></details>
+<details><summary>Сколько стоит монтаж?</summary><p>Внутри помещения от [install_in] ₽ за м², на фасаде от [install_out] ₽ за м². Цена монтажа не зависит от сезона.</p></details>
+<details><summary>Можно ли облицовывать фасад зимой?</summary><p>Можно, если добавить в плиточный клей морозостойкую добавку, а материал до приклеивания хранить в тепле или прогреть строительным феном. Интерьеры удобно делать с ноября по апрель, когда материал дешевле.</p></details>
+<details><summary>Выдерживают ли гибкий камень и кирпич мороз?</summary><p>Да, их клеят на фасады в Петербурге и области. У правообладателя технологии есть протокол испытаний на морозостойкость, число циклов добавим после проверки документа.</p></details>
+<details><summary>Можно ли клеить у печи или камина?</summary><p>Можно, если поверхность нагревается не выше 90 °C. На топку и дымоход с более высокой температурой не клеят.</p></details>
+<details><summary>Горят ли гибкий камень и кирпич?</summary><p>По пожарному сертификату материал слабогорючий (Г1), трудновоспламеняемый (В1), с малой дымообразующей способностью (Д1), малоопасный по токсичности (Т1) и не распространяет пламя (РП1).</p></details>
+<details><summary>На какой клей клеить?</summary><p>На любой плиточный клей, пеноклей или клеевую мастику. Расход [glue_min]–[glue_max] кг на 1 м² в зависимости от ровности стены.</p></details>
+<details><summary>Как он держится на стене?</summary><p>Камень и кирпич тонкие и легкие, поэтому плиточного клея достаточно. Главное, чтобы основание было прочным и загрунтованным.</p></details>
+<details><summary>Почему цена зависит от сезона?</summary><p>С мая по октябрь идут фасадные работы и спрос выше, поэтому камень стоит от [stone_high] ₽ за м², кирпич от [brick_high] ₽. С ноября по апрель оба стоят [price_min] ₽ за м².</p></details>
+<details><summary>Можно ли посмотреть материал до покупки?</summary><p>Да. Приезжайте в шоу-рум в Парголово с понедельника по пятницу с 10 до 18, предварительно позвонив. Образцы отдаем бесплатно.</p></details>
+<details><summary>Сколько ждать заказ?</summary><p>Базовый цвет до 100 м² делаем за [days] дней. Цвет под заказ от [min_order] м² за [days_order] дней.</p></details></div>
   </div>
  </section>
-@endsection

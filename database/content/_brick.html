@@ -1,0 +1,41 @@
+<div class="wrap" id="item" data-id="[p_slug]" style="padding-top:28px">
+ <div class="crumbs"><a href="/">Главная</a> / <a href="/catalog">Каталог</a> / [p_name]</div>
+ <div class="pp">
+  <div class="gal">
+   <div class="main"><img id="gm" src="[p_cover]" alt="[p_title]"></div>
+   <div class="th">[w:gallery]</div>
+   <div class="cfg light" style="margin-top:36px"><div class="wall" id="pwall" style="height:clamp(220px,26vw,340px)" role="img" aria-label="Кладка выбранного цвета"></div>
+    <div class="cbar"><div class="ctl"><div class="t">Примерить шов</div><div class="jt" id="pjs"></div></div></div>
+    <p class="cnote">Кладка собрана по фото образца. Точный оттенок покажет образец.</p></div>
+   <div class="vid" style="aspect-ratio:16/9;margin-top:36px">
+    <video src="/video/kirpich.mp4" poster="/video/kirpich-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Гибкий кирпич сгибают руками"></video>
+    <span class="cap">Кирпич гнется, цвета в ролике разные</span>
+   </div>
+  </div>
+  <div class="buy">
+   <h1>[p_title]</h1>
+   <div class="small" style="margin-top:12px;color:var(--acc)">[p_term] · заказ от [min_order] м²</div>
+   <p class="mute" style="margin-top:14px">[p_desc]</p>
+   <div class="prices"><div><b>[p_low]</b><span>за м², ноябрь–апрель</span></div><div><b>[p_high]</b><span>за м², май–октябрь</span></div></div>
+   <div class="small mute" style="margin-top:10px">Артикул <span class="mono">[p_sku]</span> · от [discount_from] м² скидка [discount]%, партнерам до [partner_discount]%</div>
+   <div class="box"><div class="small mute" style="margin-bottom:8px">Формат</div><div class="seg" id="pfmt">[w:formats]</div></div>
+   <div class="box two"><div class="f" style="margin:0"><label for="pa2">Площадь, м²</label><input id="pa2" type="number" inputmode="decimal" min="[min_order]" value="[min_order]"></div><div style="align-self:end;padding-bottom:10px"><b id="psum" style="font-size:22px;font-weight:500"></b><div class="small mute" id="pcnt"></div></div></div>
+   <div class="row" style="margin-top:24px"><button class="btn p" type="button" data-open="req" data-topic="Расчет: [p_title]">Запросить расчет</button><button class="btn g na" type="button" data-open="req" data-topic="Образец: [p_title]">Заказать образец</button></div>
+   <h2 style="margin:44px 0 10px;font-size:21px">Характеристики</h2>
+   <table class="spec"><tbody>
+    <tr><th>Размер кирпича</th><td class="mono">350 × 60 × 3 мм</td></tr>
+    <tr data-if="mesh"><th>Лист на сетке</th><td class="mono">900 × 600 мм, 0,54 м²</td></tr>
+    <tr><th>Фактура</th><td>[p_texture]</td></tr>
+    <tr><th>Состав</th><td>песок, жаростойкая глина, пигменты, полимерная дисперсия</td></tr>
+    <tr><th>Применение</th><td>[p_uses], колонны и арки</td></tr>
+    <tr><th>Нагрев</th><td>до 90 °C</td></tr>
+    <tr><th>Клей</th><td>плиточный клей, пеноклей или клеевая мастика, [glue_min]–[glue_max] кг/м²</td></tr>
+    <tr><th>Пожарная безопасность</th><td class="mono">Г1, В1, Д1, Т1, РП1</td></tr>
+    <tr><th>Морозостойкость</th><td><span class="todo">из протокола</span></td></tr>
+    <tr><th>Монтаж</th><td>внутри от [install_in] ₽/м², на фасаде от [install_out] ₽/м²; зимой с морозостойкой добавкой в клей</td></tr>
+    <tr><th>Документы</th><td>сертификат соответствия и пожарный сертификат, до 08.06.2029 <a href="/proizvodstvo">смотреть</a></td></tr>
+   </tbody></table>
+  </div>
+ </div>
+ <div style="padding-bottom:104px"><div class="sh"><div><h2>Похожие цвета</h2></div><a class="btn g" href="/catalog">Весь каталог</a></div><div class="grid">[w:related]</div></div>
+</div>

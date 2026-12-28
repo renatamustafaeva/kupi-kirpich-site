@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
+use App\Models\Page;
+use App\Models\PaletteColor;
 use App\Models\Product;
+use App\Support\Content;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -12,29 +15,60 @@ class SiteController extends Controller
 {
     public function page(Request $request): View
     {
-        [$view, $title, $description] = config('site.pages')[$request->path()];
+        $page = Page::where('path', $request->path())->firstOrFail();
+        $content = new Content($this->editing($request));
 
-        /** @var view-string $template */
-        $template = "site.$view";
-
-        return view($template, ['products' => Product::shown()->get(), 'page' => $view, 'title' => $title, 'description' => $description]);
+        return $this->show($content, $page->path, $page->path, $content->text($page->title), $content->text((string) $page->description), $page->has_form);
     }
 
-    public function product(string $slug): View
+    public function product(Request $request, string $slug): View
     {
-        $products = Product::shown()->get();
-        $product = $products->firstWhere('slug', $slug) ?? abort(404);
-        $size = $product->is_stone ? 'листами' : '350×60×3 мм';
+        $p = Product::shown()->where('slug', $slug)->firstOrFail();
+        $content = new Content($this->editing($request), $p);
+        $s = $content->values;
+        $size = $p->is_stone ? 'листами' : str_replace(' × ', '×', $s['brick_size']).' мм';
+        $schema = ['@context' => 'https://schema.org', '@type' => 'Product', 'name' => $p->fullName(), 'sku' => $p->sku, 'description' => $p->description, 'image' => url($p->mainPhoto()), 'brand' => ['@type' => 'Brand', 'name' => 'СевБрик']]
+            + ($p->price_low ? ['offers' => ['@type' => 'Offer', 'price' => $p->price_low, 'priceCurrency' => 'RUB', 'availability' => 'https://schema.org/InStock']] : []);
 
-        return view('site.product', [
-            'products' => $products,
-            'product' => $product,
-            'related' => $products->where('is_stone', $product->is_stone)->where('id', '!=', $product->id)->take(3),
-            'page' => 'catalog',
-            'title' => $product->fullName().' от производителя · СевБрик',
-            'description' => $product->fullName()." $size: "
-                .($product->price_low ? "{$product->price_low} ₽/м² с ноября по апрель, от {$product->price_high} ₽ с мая по октябрь" : 'цена по запросу')
-                .'. Заказ от 10 м², производство в Санкт-Петербурге.',
+        return $this->show($content, $p->is_stone ? '_stone' : '_brick', 'catalog', $p->fullName().' от производителя · СевБрик', $p->fullName()." $size: "
+            .($p->price_low ? "{$p->price_low} ₽/м² с ноября по апрель, от {$p->price_high} ₽ с мая по октябрь" : 'цена по запросу')
+            .". Заказ от {$s['min_order']} м², производство в Санкт-Петербурге.", true, $schema);
+    }
+
+    private function editing(Request $request): bool
+    {
+        return $request->boolean('edit') && $request->user()?->is_admin;
+    }
+
+    /** @param array<string, mixed>|null $schema */
+    private function show(Content $content, string $blocks, string $page, string $title, string $description, bool $hasForm, ?array $schema = null): View
+    {
+        $body = $content->page($blocks);
+        $organization = config('site.organization');
+        array_walk_recursive($organization, function (&$value) use ($content) {
+            $value = $content->text($value);
+        });
+        $schemas = array_filter([$schema]);
+        if ($faq = Content::faq($body->toHtml())) {
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faq)];
+        }
+        $joints = [];
+        foreach (preg_split('/\R/', $content->values['joints']) ?: [] as $line) {
+            if (preg_match('/^(.+?)\s*(#[0-9a-f]{6})$/i', trim($line), $m)) {
+                $joints[] = [$m[1], $m[2]];
+            }
+        }
+
+        return view('site.page', compact('content', 'body', 'page', 'title', 'description', 'hasForm', 'organization') + [
+            'schemas' => $schemas,
+            'js' => [
+                'products' => $content->products->map->forJs()->values(),
+                'palette' => PaletteColor::where('is_active', true)->orderBy('sort')->get()->map(fn (PaletteColor $c) => ['n' => $c->name, 'img' => '/'.$c->image]),
+                'price' => $content->prices(),
+                'joints' => $joints ?: [['Светлый', '#dcd6cb']],
+                's' => $content->values,
+                'page' => $page,
+            ] + ($content->edit ? ['edit' => ['page' => $blocks, 'form' => $hasForm]] : []),
         ]);
     }
 

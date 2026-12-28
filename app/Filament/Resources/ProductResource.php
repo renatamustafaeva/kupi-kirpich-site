@@ -3,7 +3,9 @@
 namespace App\Filament\Resources;
 
 use App\Models\Product;
+use App\Support\PhotoField;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
@@ -32,17 +34,14 @@ class ProductResource extends Resource
 
     protected static ?string $slug = 'tovary';
 
-    // shortcut: фото лежат файлами в public/img, поэтому новых товаров из админки нет; нужна загрузка фото, когда появится новый цвет
-    public static function canCreate(): bool
-    {
-        return false;
-    }
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {
         $price = fn (string $field, string $label) => TextInput::make($field)->label($label)->integer()->minValue(1)->suffix('₽/м²')->helperText('Пусто: «по запросу».');
 
         return $schema->components([
+            Select::make('is_stone')->label('Что это')->options([1 => 'Гибкий камень', 0 => 'Гибкий кирпич'])->required()->visibleOn('create'),
             TextInput::make('name')->label('Название')->required()->maxLength(255),
             TextInput::make('sku')->label('Артикул')->required()->maxLength(255),
             Textarea::make('description')->label('Описание')->required()->rows(3)->columnSpanFull(),
@@ -51,6 +50,12 @@ class ProductResource extends Resource
             Select::make('color')->label('Цвет в фильтре')->options(array_combine(Product::COLORS, Product::COLORS))->required(),
             TextInput::make('texture')->label('Фактура')->required()->maxLength(255),
             CheckboxList::make('uses')->label('Применение')->options(array_combine(Product::USES, Product::USES))->required(),
+            CheckboxList::make('formats')->label('Формат')->options(Product::FORMATS)->required()->helperText('Для камня только «Скол».'),
+            PhotoField::make('image', 'Фото для стены и калькулятора')->required()->helperText('Крупно один кирпич или лист, без фона.'),
+            PhotoField::make('cover', 'Главное фото в каталоге')->helperText('Пусто: возьмем фото для стены.'),
+            PhotoField::make('photo', 'Второе фото, видно при наведении')->required(),
+            PhotoField::make('gallery', 'Еще фото для галереи')->multiple()->reorderable()->maxFiles(10),
+            Toggle::make('in_hero')->label('Показывать на стене на главной')->default(true),
             Toggle::make('is_base')->label('Базовый цвет, 5 дней')->helperText('Выключено: под заказ, 5–7 дней.'),
         ]);
     }
@@ -59,7 +64,7 @@ class ProductResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('image')->label('Фото')->state(fn (Product $record) => asset('img/'.$record->cover().'.jpg')),
+                ImageColumn::make('image')->label('Фото')->disk('site')->state(fn (Product $record) => $record->mainPhoto()),
                 TextColumn::make('name')->label('Название')->state(fn (Product $record) => $record->fullName()),
                 TextColumn::make('price_low')->label('Ноябрь–апрель')->state(fn (Product $record) => Product::rub($record->price_low)),
                 TextColumn::make('price_high')->label('Май–октябрь, от')->state(fn (Product $record) => Product::rub($record->price_high)),
@@ -68,7 +73,7 @@ class ProductResource extends Resource
             ->defaultSort('sort')
             ->reorderable('sort')
             ->paginated(false)
-            ->recordActions([EditAction::make()]);
+            ->recordActions([EditAction::make(), DeleteAction::make()]);
     }
 
     public static function getPages(): array

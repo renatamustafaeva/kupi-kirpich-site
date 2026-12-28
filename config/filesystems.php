@@ -47,6 +47,15 @@ return [
             'report' => false,
         ],
 
+        // Фото сайта: пути от public, файлы пишет App\Support\Upload.
+        'site' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            'url' => '',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

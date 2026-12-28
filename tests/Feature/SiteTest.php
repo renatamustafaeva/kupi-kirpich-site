@@ -3,6 +3,7 @@
 use App\Filament\Resources\LeadResource\ManageLeads;
 use App\Filament\Resources\ProductResource\ManageProducts;
 use App\Models\Lead;
+use App\Models\Page;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -14,8 +15,9 @@ $admin = fn () => User::factory()->create()->forceFill(['is_admin' => true]);
 $form = ['name' => 'Иван', 'contact' => '+7 900 000-00-00', 'message' => 'Расчет', 'page' => '/', 'agree' => '1'];
 
 it('открывает все страницы без старого названия и старых цен монтажа', function () {
-    foreach (array_keys(config('site.pages')) as $path) {
-        $this->get($path)->assertOk()->assertSee('СевБрик')->assertDontSee('Купи кирпич')->assertDontSee('2200 ₽');
+    foreach (Page::pluck('path') as $path) {
+        $this->get($path)->assertOk()->assertSee('СевБрик')->assertDontSee('Купи кирпич')->assertDontSee('2200 ₽')->assertDontSee('fonts.googleapis')
+            ->tap(fn ($r) => expect($r->getContent())->not->toMatch('/\[(w:)?[a-z_0-9]+\]/'));
     }
 });
 
@@ -29,9 +31,9 @@ it('открывает каждый товар, а чужой адрес и ск
 });
 
 it('ссылается только на существующие картинки и ролики', function () {
-    $paths = [...array_keys(config('site.pages')), ...Product::pluck('slug')->map(fn ($slug) => "catalog/$slug")];
+    $paths = [...Page::pluck('path'), ...Product::pluck('slug')->map(fn ($slug) => "catalog/$slug")];
     foreach ($paths as $path) {
-        preg_match_all('~(?:src|poster|href)="(/(?:img|video|css|js|favicon)[^"?]*)~', $this->get($path)->getContent(), $found);
+        preg_match_all('~(?:src|poster|href)="(/(?:img|uploads|video|css|js|favicon)[^"?]*)~', $this->get($path)->getContent(), $found);
         foreach (array_unique($found[1]) as $file) {
             expect(file_exists(public_path($file)))->toBeTrue("$path: нет файла $file");
         }

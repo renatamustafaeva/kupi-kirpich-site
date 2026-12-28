@@ -1,6 +1,3 @@
-@extends('layouts.site')
-
-@section('content')
 <div class="wrap ph">
   <div class="crumbs"><a href="/">Главная</a> / Цены, доставка и оплата</div>
   <h1>Цены, доставка и оплата</h1>
@@ -13,19 +10,19 @@
     <div class="scroll" style="margin-top:24px"><table class="ptable">
      <thead><tr><th>Позиция</th><th>Ноябрь–апрель</th><th>Май–октябрь</th></tr></thead>
      <tbody>
-      <tr><td>Гибкий камень, скол</td><td>1800 ₽/м²</td><td>от 2500 ₽/м²</td></tr>
-      <tr><td>Кирпич поштучно и на сетке</td><td>1800 ₽/м²</td><td>от 2000 ₽/м²</td></tr>
+      <tr><td>Гибкий камень, скол</td><td>[stone_low] ₽/м²</td><td>от [stone_high] ₽/м²</td></tr>
+      <tr><td>Кирпич поштучно и на сетке</td><td>[brick_low] ₽/м²</td><td>от [brick_high] ₽/м²</td></tr>
       <tr><td>Двухцветный кирпич</td><td>по запросу</td><td>по запросу</td></tr>
-      <tr><td>Монтаж внутри помещения</td><td>от 2000 ₽/м²</td><td>от 2000 ₽/м²</td></tr>
-      <tr><td>Монтаж на фасаде</td><td>от 3000 ₽/м²</td><td>от 3000 ₽/м²</td></tr>
+      <tr><td>Монтаж внутри помещения</td><td>от [install_in] ₽/м²</td><td>от [install_in] ₽/м²</td></tr>
+      <tr><td>Монтаж на фасаде</td><td>от [install_out] ₽/м²</td><td>от [install_out] ₽/м²</td></tr>
      </tbody></table></div>
-    <p class="small mute" style="margin-top:14px">Минимальный заказ 10 м². От 100 м² скидка 10%, партнерам до 20%. Фасад зимой облицовывают с морозостойкой добавкой в клей.</p>
+    <p class="small mute" style="margin-top:14px">Минимальный заказ [min_order] м². От [discount_from] м² скидка [discount]%, партнерам до [partner_discount]%. Фасад зимой облицовывают с морозостойкой добавкой в клей.</p>
    </div>
    <div>
     <h2>Получение</h2>
     <ul class="list">
      <li><b>Самовывоз</b> из Парголово, пн–пт 10–18</li>
-     <li><b>Бесплатная доставка</b> по СПб и ЛО до 20 км от города при заказе от 50000 ₽</li>
+     <li><b>Бесплатная доставка</b> по СПб и ЛО до 20 км от города при заказе от [free_delivery] ₽</li>
      <li><b>Небольшие партии</b> возим своей машиной, стоимость считаем отдельно</li>
      <li><b>Транспортная компания</b> по договоренности. В другие регионы пока не возим</li>
     </ul>
@@ -34,4 +31,3 @@
    </div>
   </div>
  </section>
-@endsection

@@ -23,8 +23,18 @@ git pull -q --ff-only
 $PHP -d memory_limit=1024M ~/bin/composer install --no-dev --optimize-autoloader --no-interaction --quiet
 tar -xzf ~/build.tgz -C public && rm ~/build.tgz
 
+# Без этого миграции увидят старые настройки из кеша.
+$PHP artisan config:clear
+
 mkdir -p ~/backups && chmod 700 ~/backups
-$PHP -r '(new PDO("sqlite:database/database.sqlite"))->exec("VACUUM INTO \"".$argv[1]."\"");' ~/backups/db-$(date +%Y%m%d-%H%M%S).sqlite
+BACKUP=~/backups/db-$(date +%Y%m%d-%H%M%S).sqlite
+$PHP -r '(new PDO("sqlite:database/database.sqlite"))->exec("VACUUM INTO \"".$argv[1]."\"");' "$BACKUP"
+
+# Сначала миграции на копии: если там ошибка, рабочая база не тронута.
+TRY=~/backups/try.sqlite
+cp "$BACKUP" "$TRY"
+DB_DATABASE="$TRY" $PHP artisan migrate --force
+rm "$TRY"
 
 $PHP artisan migrate --force
 $PHP artisan optimize
