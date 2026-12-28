@@ -17,7 +17,7 @@ tar -czf - -C public build | ssh "$SERVER" 'cat > ~/build.tgz'
 ssh "$SERVER" 'bash -s' <<'REMOTE'
 set -euo pipefail
 cd ~/sevbrik
-PHP=/opt/php85/bin/php   # та же версия, что у сайта в панели
+PHP=/opt/php84/bin/php   # та же версия, что у сайта в панели
 
 git pull -q --ff-only
 $PHP -d memory_limit=1024M ~/bin/composer install --no-dev --optimize-autoloader --no-interaction --quiet
@@ -29,9 +29,5 @@ $PHP -r '(new PDO("sqlite:database/database.sqlite"))->exec("VACUUM INTO \"".$ar
 $PHP artisan migrate --force
 $PHP artisan optimize
 $PHP artisan filament:optimize
-
-# Хостинг не пускает ссылкой из public_html в папку проекта, поэтому файлы копируются, а index.php вызывает проект.
-cp -r public/. ~/public_html/
-echo "<?php require '$HOME/sevbrik/public/index.php';" > ~/public_html/index.php
 REMOTE
 echo "Готово: https://cy090343.tw1.ru"
