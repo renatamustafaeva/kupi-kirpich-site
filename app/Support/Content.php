@@ -89,7 +89,21 @@ class Content
             $html = preg_replace('~<tr[^>]*data-if="mesh".*?</tr>~su', '', $html);
         }
 
-        return new HtmlString(strtr($html, $this->pairs(true) + $this->widgets($html)));
+        $html = strtr($html, $this->pairs(true) + $this->widgets($html));
+
+        return new HtmlString($this->edit ? $html : self::spaced($html));
+    }
+
+    /** Пробел между словами соседних элементов: робот снимает теги, и «Каталог</a><a>Цены» превращается в «КаталогЦены». */
+    public static function spaced(string $html): string
+    {
+        // Соседи, которые заполняет скрипт: подпись и кнопки выбора, счетчик и кнопка.
+        $html = (string) preg_replace('~(</(?:label|div|p|button)>|</b>(?=<(?:span|div))|</span>(?=<button|</div>))(?=<)~', '$1 ', $html);
+
+        return (string) preg_replace_callback('~(?<=[^\s<>])((?:<[^<>]+>)+)(?=[\p{L}\d+«(@©№])~u', function (array $m) {
+            // Одиночный тег внутри слова или числа не разрываем: м<sup>2</sup>, <b>Сев</b>Брик.
+            return preg_match('~^</?(b|strong|i|em|a|span|sup|sub)\b[^>]*>$~i', $m[1]) ? $m[1] : (string) preg_replace('~^(</[^>]+>)?~', '$1 ', $m[1], 1); // после закрывающего тега: пробел внутри ссылки был бы подчеркнут
+        }, $html);
     }
 
     /** @return array<string, string> */

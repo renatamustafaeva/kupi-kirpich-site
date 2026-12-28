@@ -30,11 +30,11 @@ function wall(el,imgs,joint,stone){
 }
 const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 function swatches(box,list,cur,on){
- box.innerHTML=list.map(p=>`<button type="button" aria-pressed="${p.id===cur}" aria-label="${p.n}" title="${p.n}" data-id="${p.id}" style="background-image:url(${p.img})"></button>`).join('');
+ box.innerHTML=list.map(p=>`<button type="button" aria-pressed="${p.id===cur}" aria-label="${p.n}" title="${p.n}" data-id="${p.id}" style="background-image:url(${p.img})"></button>`).join(' ');
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(b.dataset.id)};
 }
 function joints(box,cur,on){
- box.innerHTML=JOINTS.map(([n,c],i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}"><span style="background:${c}"></span>${n}</button>`).join('');
+ box.innerHTML=JOINTS.map(([n,c],i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}"><span style="background:${c}"></span>${n}</button>`).join(' ');
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(+b.dataset.i)};
 }
 if($('#hwall')){
@@ -55,7 +55,7 @@ $('#docv').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.t
 if($('#kpal')){
 const K=SB.palette,ks={n:0,j:0};
 function drawPal(){wall($('#kwall'),[K[ks.n].img],JOINTS[ks.j][1]);$('#klbl').textContent=K[ks.n].n}
-$('#kpal').innerHTML=K.map((k,n)=>`<button type="button" aria-pressed="${!n}" data-n="${n}"><i style="background-image:url(${k.img})"></i><span>${k.n}</span></button>`).join('');
+$('#kpal').innerHTML=K.map((k,n)=>`<button type="button" aria-pressed="${!n}" data-n="${n}"><i style="background-image:url(${k.img})"></i><span>${k.n}</span></button>`).join(' ');
 $('#kpal').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('#kpal'),b);ks.n=+b.dataset.n;drawPal();if(innerWidth<900)$('#kwall').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
 joints($('#kjs'),0,i=>{ks.j=i;drawPal()});
 $('#kreq').onclick=()=>openReq(K[ks.n].n+' из палитры');
@@ -69,7 +69,7 @@ if($('#cgrid')){
  const CDOT={'Белый':'#ECE7DD','Бежевый':'#CDB89A','Серый':'#9C9A94','Красный':'#9C4A34','Коричневый':'#5E3B2C','Черный':'#2A2B29'};
  const q=new URLSearchParams(location.search).get('format');
  const fs={fmt:F.fmt.includes(q)?q:'',c:'',use:'',base:''};
- $('#fbar').innerHTML=Object.entries(F).map(([k,v])=>`<div class="fg"><span>${FN[k]}</span><div class="seg" data-k="${k}"><button type="button" aria-pressed="${!fs[k]}" data-v="">Все</button>${v.map(o=>`<button type="button" aria-pressed="${fs[k]===o}" data-v="${o}">${k==='c'?`<i style="background:${CDOT[o]}"></i>`:''}${o==='Скол'?'Камень':o}</button>`).join('')}</div></div>`).join('');
+ $('#fbar').innerHTML=Object.entries(F).map(([k,v])=>`<div class="fg"><span>${FN[k]}</span> <div class="seg" data-k="${k}"><button type="button" aria-pressed="${!fs[k]}" data-v="">Все</button> ${v.map(o=>`<button type="button" aria-pressed="${fs[k]===o}" data-v="${o}">${k==='c'?`<i style="background:${CDOT[o]}"></i>`:''}${o==='Скол'?'Камень':o}</button>`).join(' ')}</div></div>`).join(' ');
  const cards=$$('#cgrid .pc');
  const filt=()=>{let n=0;
   cards.forEach(c=>{const on=Object.entries(fs).every(([k,v])=>!v||c.dataset[k].split('|').includes(v));c.hidden=!on;n+=on});
@@ -96,7 +96,7 @@ if($('#item')){
 }
 
 /* calculator */
-function seg(box,opts,cur,on){box.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join('');box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(b.textContent)}}
+function seg(box,opts,cur,on){box.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}">${o}</button>`).join(' ');box.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(box,b);on(b.textContent)}}
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
 const f1=x=>x.toFixed(1).replace('.',',');
 const mo=new Date().getMonth()+1,season=mo>=S.high_from&&mo<=S.high_to?1:0;
@@ -105,7 +105,7 @@ const cs={fmt:'Скол',c:'',mode:0,s:season};
 function ccols(){
  const list=P.filter(p=>cs.fmt==='Скол'?!isBrick(p):isBrick(p)&&p.fmt.includes(cs.fmt));
  if(!list.find(p=>p.id===cs.c))cs.c=list[0].id;
- $('#ccol').innerHTML=list.map(p=>`<button type="button" aria-pressed="${p.id===cs.c}" data-id="${p.id}"><i style="background-image:url(${p.img})"></i>${p.n}</button>`).join('');
+ $('#ccol').innerHTML=list.map(p=>`<button type="button" aria-pressed="${p.id===cs.c}" data-id="${p.id}"><i style="background-image:url(${p.img})"></i>${p.n}</button>`).join(' ');
 }
 $('#ccol').onclick=e=>{const b=e.target.closest('button');if(!b)return;cs.c=b.dataset.id;press($('#ccol'),b);calc()};
 const FM=['Скол','На сетке','Поштучно'].filter(f=>P.some(p=>p.fmt.includes(f)));cs.fmt=FM[0];
@@ -129,7 +129,7 @@ function calc(){
  const d=$('#cd').value;
  rows.push(['Доставка',d==='pick'?'0 ₽':d==='far'?'отдельно':(tot>=S.free_delivery?'бесплатно':'отдельно')]);
  const mv=+$('#cm').value;if(mv)rows.push([mv>S.install_in?'Монтаж на фасаде':'Монтаж внутри','от '+rub(area*mv)]);
- $('#otb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ $('#otb').innerHTML=rows.map(r=>`<tr><td>${r[0]} </td><td>${r[1]} </td></tr>`).join('');
  $('#ot').textContent=price?rub(tot):'По запросу';
  const left=S.free_delivery-tot;
  $('#osub').textContent=!price?'Цену уточнит менеджер':need&&need<S.min_order?`Минимальный заказ ${S.min_order} м². `+'Меньший объем рассмотрим по заявке':d==='spb'&&left>0?'До бесплатной доставки не хватает '+rub(left):d==='spb'?'Доставка по СПб и ЛО бесплатно':(p.base?`Изготовим за ${S.days} дней`:`Под заказ, ${S.days_order} дней`);
@@ -152,7 +152,7 @@ $('#qsend').onclick=()=>openReq('Расчет: '+qs.m.toLowerCase()+', '+num('#q
 
 /* forms */
 function bindForm(f){
- f.querySelector('.ok').insertAdjacentHTML('beforebegin','<p class="fail" role="alert" hidden>Не получилось отправить. Позвоните нам: '+S.phone+'.</p>');
+ f.querySelector('.ok').insertAdjacentHTML('beforebegin','<p class="fail" role="alert" hidden>Не получилось отправить. Позвоните нам: '+S.phone+'.</p> ');
  f.addEventListener('submit',e=>{
   e.preventDefault();let ok=true;
   f.querySelectorAll('input[required]').forEach(i=>{const bad=i.type==='checkbox'?!i.checked:!i.value.trim()||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10);

@@ -6,6 +6,7 @@ use App\Models\Lead;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\Content;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 
@@ -77,4 +78,10 @@ it('закрыт от индексации везде, кроме боевого
     }
     app()->detectEnvironment(fn () => 'production');
     $this->get('/')->assertHeaderMissing('X-Robots-Tag')->assertDontSee('noindex');
+});
+
+it('не склеивает слова соседних элементов, когда робот снимает теги', function () {
+    expect(Content::spaced('<a>Каталог</a><a>Цены</a><p>Да<br>Нет</p>'))->toBe('<a>Каталог</a> <a>Цены</a> <p>Да <br>Нет</p>')
+        ->and(Content::spaced('<p>м<sup>2</sup> <b>Сев</b>Брик, <a>тут</a>.</p>'))->toBe('<p>м<sup>2</sup> <b>Сев</b>Брик, <a>тут</a>.</p>');
+    $this->get('/')->assertDontSee('Каталог</a><a', false);
 });
