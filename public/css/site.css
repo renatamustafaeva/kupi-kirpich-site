@@ -39,8 +39,6 @@ p{margin:0}
 .btn.g{border-color:var(--line)}.dk .btn.g{border-color:var(--dl)}
 :focus-visible{outline:2px solid #E3955F;outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.proto{background:#0B0C0B;color:var(--onm);font-size:13px;text-align:center;padding:7px 16px}
-.proto b{color:var(--on);font-weight:600}
 .todo{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc);font-size:12px;padding:2px 7px;font-weight:600;white-space:nowrap;vertical-align:1px}
 .dk .todo{background:rgba(224,128,95,.15);color:#E9A083}
 

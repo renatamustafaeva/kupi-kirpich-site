@@ -30,7 +30,6 @@
 <body>
 @production
 @else
-<div class="proto"><b>Черновик сайта.</b> Цены и тексты на согласовании.</div>
 @endproduction
 
 <header>
