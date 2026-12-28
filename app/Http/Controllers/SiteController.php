@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Support\Content;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class SiteController extends Controller
@@ -70,6 +71,20 @@ class SiteController extends Controller
                 'page' => $page,
             ] + ($content->edit ? ['edit' => ['page' => $blocks, 'form' => $hasForm]] : []),
         ]);
+    }
+
+    /** Обход не запрещаем и на закрытом сайте: иначе робот не увидит noindex и редирект. */
+    public function robots(): Response
+    {
+        return response("User-agent: *\nDisallow:\n".(app()->isProduction() ? "\nSitemap: ".url('sitemap.xml')."\n" : ''), 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    public function sitemap(): Response
+    {
+        $urls = [...Page::orderBy('id')->pluck('path'), ...Product::shown()->pluck('slug')->map(fn ($slug) => "catalog/$slug")];
+        $xml = implode('', array_map(fn ($path) => '<url><loc>'.e(url()->to($path)).'</loc></url>', $urls));
+
+        return response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$xml.'</urlset>', 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
     public function lead(Request $request): JsonResponse

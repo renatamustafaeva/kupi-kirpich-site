@@ -93,3 +93,16 @@ it('не показывает рабочих пометок', function () {
     }
     $this->get('/soglashenie')->assertSee('Редакция от 28.12.2026');
 });
+
+it('ведет технический домен, www и http на основной адрес', function () {
+    $this->get('https://cy090343.tw1.ru/ceny')->assertOk();
+    config(['app.url' => 'https://sevbrik.ru', 'app.redirect_to_main' => true]);
+    app()->detectEnvironment(fn () => 'production');
+    foreach (['https://cy090343.tw1.ru', 'https://www.sevbrik.ru', 'http://sevbrik.ru'] as $host) {
+        $this->get("$host/ceny?a=1")->assertStatus(301)->assertHeader('Location', 'https://sevbrik.ru/ceny?a=1');
+    }
+    $this->get('https://sevbrik.ru/ceny')->assertOk()->assertSee('<link rel="canonical" href="https://sevbrik.ru/ceny">', false);
+    $this->get('https://sevbrik.ru/robots.txt')->assertSee('Sitemap: https://sevbrik.ru/sitemap.xml');
+    $this->get('https://sevbrik.ru/sitemap.xml')->assertSee('<loc>https://sevbrik.ru/catalog/grafit</loc>', false);
+    $this->get('https://sevbrik.ru/admin/login')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+});

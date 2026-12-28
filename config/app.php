@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // 301 со всех остальных адресов на APP_URL, см. MainDomain
+    'redirect_to_main' => (bool) env('REDIRECT_TO_MAIN', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

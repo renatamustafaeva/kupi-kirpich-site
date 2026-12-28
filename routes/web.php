@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class, 'page'])->name('home');
 Route::get('catalog/{slug}', [SiteController::class, 'product'])->name('site.product');
+Route::get('robots.txt', [SiteController::class, 'robots']);
+Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
 Route::post('zayavka', [SiteController::class, 'lead'])->middleware('throttle:5,10')->name('site.lead');
 
 Route::middleware(AdminOnly::class)->prefix('redaktor')->controller(EditorController::class)->group(function () {
